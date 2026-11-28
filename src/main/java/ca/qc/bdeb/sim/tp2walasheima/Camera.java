@@ -5,9 +5,8 @@ import javafx.scene.canvas.GraphicsContext;
 
 public class Camera {
     private Point2D positionCamera;
-    Point2D velociteCamera;
 
-    public Camera(Point2D positionCamera) {
+    public Camera() {
         this.positionCamera = new Point2D(0,0);
     }
 
@@ -25,23 +24,30 @@ public class Camera {
         this.positionCamera = positionCamera;
     }
 
-    public void update(double deltaTemps, PoissonGentil gontrand){
+    public void update(PoissonGentil gontrand){
 
         double largeurEcran = JeuPoisson.WIDTH;
         double positionGontrand = gontrand.getPosition().getX();
-        double limiteGontrandMonde = largeurEcran * 1/5;
+        double limiteGontrandMonde = largeurEcran /5.0;
         double largeurNiveau = largeurEcran * 8;
-        //double positionMaxCamera = <largeur ecran; LA CLEFFF  xecran = ⃗xobjet − ⃗xcamera
+        double positionMaxCamera =largeurNiveau - largeurEcran; //LA CLEFFF  des notes de cours:  ⃗xcamera= ⃗xobjet-xecran
 
-        if(positionGontrand > positionCamera.getX()){
+        if(positionGontrand > positionCamera.getX() + limiteGontrandMonde){
+
             //camera avance
-            //mais aussi depasse pas fin niveau
-            //cam ne recule pas
+            double positionXCam = positionGontrand - limiteGontrandMonde;
+
+            //empeche la caméra de dépassser le niveau
+            positionXCam = Math.min(positionXCam, positionMaxCamera);// prend la plus grande valeur
+
+            //empeche la caméra de reculer
+            positionXCam = Math.max(positionCamera.getX(), positionXCam);// prend la plus grande valeur
+
+            positionCamera = new Point2D(positionXCam,positionCamera.getY());
+
         }
-
-
-        positionCamera = positionCamera.add(velociteCamera.multiply(deltaTemps));
     }
+
     public void draw(GraphicsContext context, Camera camera){
 
         /*context.setFill(color);

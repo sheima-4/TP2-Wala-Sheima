@@ -11,6 +11,6 @@ public class Projectiles extends ElementsJeu{
     }
 
     @Override
-    public void draw(GraphicsContext context) {
+    public void draw(GraphicsContext context, Camera camera) {
     }
 }

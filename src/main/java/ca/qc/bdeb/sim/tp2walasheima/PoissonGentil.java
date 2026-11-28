@@ -29,12 +29,14 @@ public class PoissonGentil extends ElementsJeu{
 
     public Point2D getTaille(){ return taille; }
 
-    public void draw(GraphicsContext context){
-        context.drawImage(gontrandI, position.getX(), position.getY());
+    public void draw(GraphicsContext context, Camera camera){
+        Point2D positionEcran = camera.coordoEcran(position);
+
+        context.drawImage(gontrandI, positionEcran.getX(), positionEcran.getY(), taille.getX(), taille.getY());
+
     }
 
-
-    public void update (double deltaTemps){
+    public void update (double deltaTemps, Camera camera){
         boolean haut = Input.isKeyPressed(KeyCode.UP);
         boolean bas = Input.isKeyPressed(KeyCode.DOWN);
         boolean droite = Input.isKeyPressed(KeyCode.RIGHT);
@@ -63,6 +65,15 @@ public class PoissonGentil extends ElementsJeu{
         }
 
         updatePhysique(deltaTemps);
+
+        //Permet a Gontrand de reculer mais pas la caméra
+        if(getGauche() < camera.getPositionCamera().getX()){//
+            position = new Point2D(camera.getPositionCamera().getX(),position.getY());//Gontrand atteint la limite de gauche, il a la meme position en X que la caméra
+
+            velocite = new Point2D(Math.max(0,velocite.getX()),velocite.getY());//0 permet d'empecher gontrand de sortir de la partie visisble avec la caméra
+
+        }
+
 
         gontrandSort();
 
@@ -97,6 +108,7 @@ public class PoissonGentil extends ElementsJeu{
         gontrandI = new Image("gontrand-outch.png");
         return gontrandI;
     }
+
     /*
     public void clignote(double deltaTemps){
         double temps = 0;

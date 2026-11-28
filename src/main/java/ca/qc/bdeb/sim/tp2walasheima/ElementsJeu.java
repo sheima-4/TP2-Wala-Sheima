@@ -23,7 +23,7 @@ public abstract class ElementsJeu {
         this.position = position;
     }
 
-    public abstract void draw(GraphicsContext context);
+    public abstract void draw(GraphicsContext context, Camera camera);
 
     //update la vitesse selon l'accélération et la position selon la vitesse
     protected void updatePhysique(double deltaTemps){

@@ -17,7 +17,8 @@ public class Antagonistes extends ElementsJeu{
     public Antagonistes(Point2D position, double numeroNiveau) {
 
         //position aléatoire en y entre 1/5 et 4/5 inclus et commence par la droite
-        super(new Point2D(JeuPoisson.WIDTH,(0.2 + Math.random() * (0.8 - 0.2) )*JeuPoisson.HEIGHT));// Math.random car c'est une méthode statique qui peut être utilisé dans un super
+        super(new Point2D(position.getX(),(0.2 + Math.random() * (0.8 - 0.2) )*JeuPoisson.HEIGHT));// Math.random car c'est une méthode statique qui peut être utilisé dans un super
+
 
         int numeroPoisson = r.nextInt(1,4);
         image = new Image("poisson" + numeroPoisson+ ".png");
@@ -47,8 +48,8 @@ public class Antagonistes extends ElementsJeu{
 
     }
 
-    public boolean antagonisteSortEcran(){
-        return getDroite()<0;
+    public boolean antagonisteSortEcran(Camera camera){
+        return getDroite() < camera.getPositionCamera().getX();
     }
 
     public void update(double deltaTemps){
@@ -59,8 +60,10 @@ public class Antagonistes extends ElementsJeu{
 
 
     @Override
-    public void draw(GraphicsContext context) {
-        context.drawImage(image, position.getX(),position.getY(),taille.getX(),taille.getY());
+    public void draw(GraphicsContext context, Camera camera) {
+        Point2D positionEcran = camera.coordoEcran(position);
+
+        context.drawImage(image, positionEcran.getX(),positionEcran.getY(),taille.getX(),taille.getY());
 
     }
 
