@@ -46,8 +46,8 @@ TO-DO:
 
 []Caméra
     [X]G. arrive a 1/5 de largeur ecran JeuPoisson alors camere avance directement
-    []G. recule camera ne recule pas
-    []G. pas revenir avant ce que cam peut voir
+    [/]G. recule camera ne recule pas
+    [X]G. pas revenir avant ce que cam peut voir
     []afficher niveau pour 4 secondes
     ---> G.arrive touche droite nouveau niveau, affiche nouveau niveau
     [X]largeur total niveau 8 fois largeur fenetre--> Cam peut pas s'aficher plus loin que niveau

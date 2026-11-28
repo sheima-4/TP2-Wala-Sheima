@@ -131,7 +131,6 @@ public class JeuPoisson extends Application {
         var scene = new Scene(rootJeu, WIDTH, HEIGHT);
 
         rootJeu.setCenter(canvas);
-        rootJeu.setStyle("-fx-background-color: #2A7FFF");
 
         scene.setOnKeyPressed(e -> {// evenement touche espace retour ecran acceuil
             if (e.getCode() == KeyCode.SPACE)
