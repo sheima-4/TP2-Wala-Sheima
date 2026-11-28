@@ -23,10 +23,10 @@ public class Partie {
     Random r = new Random();//pour 1 a 5 poisson appararait au hasard
 
     private void AntagonistesHasard(){
-        int nombreAntagonistes = r.nextInt(1,6);
+        int nombreAntagonistes = r.nextInt(1,5);
 
         for(int i = 0; i < nombreAntagonistes; i++){
-           poissonsAntagonistes.add(new Antagonistes(new Point2D(JeuPoisson.WIDTH,0),numeroNiveau));//bruhh
+           poissonsAntagonistes.add(new Antagonistes(new Point2D(JeuPoisson.WIDTH,0),numeroNiveau));
         }
     }
 

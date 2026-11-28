@@ -50,10 +50,11 @@ TO-DO:
     []G. pas revenir avant ce que cam peut voir
     []afficher niveau pour 4 secondes
     ---> G.arrive touche droite nouveau niveau, affiche nouveau niveau
-    []largeur total niveau 8 fois largeur fenetre--> Cam peut pas s'aaficher plus loin que niveau
+    []largeur total niveau 8 fois largeur fenetre--> Cam peut pas s'aficher plus loin que niveau
     []G. arrive proche de droite niveau alors cam ARRETE de le suivre pour que G. touche droite et nouveau niveau commence
     []voir les figure 2,3 et 4 pour détailsd
     []voir débogage du jeu
+    []xecran = ⃗xobjet − ⃗xcamera
 
 [] Projectiles
     [] lancés quand utilisateur clique sur SPACE.
