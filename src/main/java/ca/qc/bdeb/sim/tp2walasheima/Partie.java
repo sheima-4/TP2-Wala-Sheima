@@ -1,15 +1,11 @@
 package ca.qc.bdeb.sim.tp2walasheima;
 
 import javafx.geometry.*;
-import javafx.scene.Scene;
+import javafx.scene.*;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
+import javafx.scene.image.*;
 
-import java.util.ArrayList;
-import java.util.Random;
-import static ca.qc.bdeb.sim.tp2walasheima.JeuPoisson.HEIGHT;
-import static ca.qc.bdeb.sim.tp2walasheima.JeuPoisson.WIDTH;
+import java.util.*;
 
 public class Partie {
     private PoissonGentil gontrand;
@@ -51,20 +47,20 @@ public class Partie {
         }
 
         //Supprime les antagonistes quand ils ne sont plus sur l'écran
-        for (int i=0;i< poissonsAntagonistes.size(); i++){
+        for (int i=0; i< poissonsAntagonistes.size(); i++){
             Antagonistes anta =  poissonsAntagonistes.get(i);
 
             anta.update(deltaTemps);
 
             if(anta.antagonisteSortEcran(camera)){
                 poissonsAntagonistes.remove(i);
-                i--;// nouvelle élément va être vérifier
+                i--; // nouvelle élément va être vérifier
             }
 
         }
 
         for(Antagonistes anta : poissonsAntagonistes){
-            testCollision(gontrand, anta);
+            gontrand.testCollision(anta);
         }
     }
 
@@ -77,18 +73,4 @@ public class Partie {
         }
     }
 
-    public void testCollision(PoissonGentil pG, Antagonistes anta){
-        if(enCollision(pG, anta)){
-            gontrand.gontrandMal();
-        }
-    }
-
-    public boolean enCollision(ElementsJeu eJ1, ElementsJeu eJ2){
-        var difference = eJ1.position.subtract(eJ2.position);
-
-        double distanceCarre = difference.dotProduct(difference);
-        double sommeRayons = eJ1.rayonX + eJ2.rayonX;
-
-        return distanceCarre < sommeRayons * sommeRayons;
-    }
 }

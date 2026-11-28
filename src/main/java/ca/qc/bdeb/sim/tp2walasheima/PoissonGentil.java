@@ -12,13 +12,13 @@ import java.security.Key;
 public class PoissonGentil extends ElementsJeu{
     final static double WIDTH = 102;
     final static double HEIGHT = 90;
-    private Image gontrandI;
+    private ImageView gontrandI;
     private double rayonX = WIDTH/2;
     private double rayonY = HEIGHT/2;
 
     public PoissonGentil(Point2D position){
         super(position);
-        gontrandI = new Image("gontrand.png");
+        gontrandI = new ImageView("gontrand.png");
         taille = new Point2D(WIDTH, HEIGHT);
         gontrandI.isPreserveRatio();
         velocite = VELOCITE_INITIALE;
@@ -32,7 +32,7 @@ public class PoissonGentil extends ElementsJeu{
     public void draw(GraphicsContext context, Camera camera){
         Point2D positionEcran = camera.coordoEcran(position);
 
-        context.drawImage(gontrandI, positionEcran.getX(), positionEcran.getY(), taille.getX(), taille.getY());
+        context.drawImage(gontrandI.getImage(), positionEcran.getX(), positionEcran.getY(), taille.getX(), taille.getY());
 
     }
 
@@ -74,13 +74,12 @@ public class PoissonGentil extends ElementsJeu{
 
         }
 
-
         gontrandSort();
 
         if(Math.abs(velocite.magnitude()) != 0){
-            gontrandI = new Image("gontrand-avant.png");
+            gontrandI = new ImageView("gontrand-avant.png");
         } else {
-            gontrandI = new Image("gontrand.png");
+            gontrandI = new ImageView("gontrand.png");
         }
     }
 
@@ -104,9 +103,19 @@ public class PoissonGentil extends ElementsJeu{
         return sort;
     }
 
-    public Image gontrandMal(){
-        gontrandI = new Image("gontrand-outch.png");
-        return gontrandI;
+    public boolean enCollisionAvec(Antagonistes anta){
+        var difference = position.subtract(anta.position);
+
+        double distanceCarre = difference.dotProduct(difference);
+        double sommeRayons =  this.rayonX + anta.getRayonX();
+
+        return distanceCarre < sommeRayons * sommeRayons;
+    }
+
+    public void testCollision(Antagonistes anta){
+        if (this.enCollisionAvec(anta)){
+            gontrandI = new ImageView("gontrand-outch.png");
+        }
     }
 
     /*
