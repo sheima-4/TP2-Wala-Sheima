@@ -93,7 +93,7 @@ public class PoissonGentil extends ElementsJeu{
         } else if(getHaut() <= 0) {
             sort = true;
             velocite = new Point2D(30, +30);
-        } else if(getDroite() >= JeuPoisson.WIDTH) {
+        } else if(getDroite() >= JeuPoisson.WIDTH * 8) {// multiplié par huit, car c'est la largeur totale du niveau cela permet à Gontran d'accéder au prochain niveau
             sort = true;
             velocite = new Point2D(-30, 30);
         } else if(getGauche() <= 0) {
