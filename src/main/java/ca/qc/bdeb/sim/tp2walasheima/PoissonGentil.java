@@ -103,6 +103,11 @@ public class PoissonGentil extends ElementsJeu{
         return sort;
     }
 
+    public Image gontrandMal(){
+        gontrandI = new ImageView("gontrand-outch.png");
+        return gontrandI.getImage();
+    }
+
     public boolean enCollisionAvec(Antagonistes anta){
         var difference = position.subtract(anta.position);
 

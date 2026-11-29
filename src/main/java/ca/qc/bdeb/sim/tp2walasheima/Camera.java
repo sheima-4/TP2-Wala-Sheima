@@ -14,12 +14,10 @@ public class Camera {
         return positionMonde.subtract(positionCamera);
     }
 
-    //au besoin
     public Point2D getPositionCamera() {
         return positionCamera;
     }
 
-    //au besoin
     public void setPositionCamera(Point2D positionCamera) {
         this.positionCamera = positionCamera;
     }

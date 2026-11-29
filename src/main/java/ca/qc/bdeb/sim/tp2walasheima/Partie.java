@@ -5,6 +5,7 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.paint.Color;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -21,7 +22,27 @@ public class Partie {
 
     private Camera camera =  new Camera();
 
+    private ArrayList<Decor> decors = new ArrayList<>();
+    private Color fondCouleur;
+
     Random r = new Random();//pour 1 a 5 poisson appararait au hasard
+
+    private void FondDecor(){
+        fondCouleur = Color.hsb(r.nextDouble(190,271),0.84,1.0);
+        decors.clear();
+
+        double largeurNiveau = JeuPoisson.WIDTH * 8;
+
+        //Encre les algues
+        double positionX =0;
+        double positionY = JeuPoisson.HEIGHT - Decor.HEIGHT + 10;
+        while (positionX < largeurNiveau) {
+            decors.add(new Decor(new Point2D(positionX,positionY)));
+
+            //Espace entre les différentes algues
+            positionX += Decor.WIDTH + r.nextInt(50,101);
+        }
+    }
 
     private void AntagonistesHasard(){
         int nombreAntagonistes = r.nextInt(1,5);// ca va aller jusqu'a 4, sinon 5 peuvent s'alligner et faire comme un mur
@@ -37,6 +58,8 @@ public class Partie {
         gontrand = new PoissonGentil(new Point2D(100, 45));
 
         nSeconde = 0.75 + (1 / Math.sqrt(numeroNiveau));
+
+        FondDecor();
     }
 
     public void update(double deltaTemps){
@@ -69,7 +92,13 @@ public class Partie {
     }
 
     public void draw(GraphicsContext context){
-        context.clearRect(0,0, JeuPoisson.WIDTH, JeuPoisson.HEIGHT);
+        context.setFill(fondCouleur);
+        context.fillRect(0,0, JeuPoisson.WIDTH, JeuPoisson.HEIGHT);
+
+        for(int i = 0; i< decors.size(); i++){
+            decors.get(i).draw(context,camera);
+        }
+
         gontrand.draw(context, camera);
 
         for (int i = 0; i< poissonsAntagonistes.size(); i++){
@@ -79,7 +108,7 @@ public class Partie {
 
     public void testCollision(PoissonGentil pG, Antagonistes anta){
         if(enCollision(pG, anta)){
-            gontrand.gontrandMal();
+           gontrand.gontrandMal();
         }
     }
 
