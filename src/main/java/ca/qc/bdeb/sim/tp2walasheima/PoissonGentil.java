@@ -67,11 +67,12 @@ public class PoissonGentil extends ElementsJeu{
         updatePhysique(deltaTemps);
 
         //Permet a Gontrand de reculer mais pas la caméra
-        if(getGauche() < camera.getPositionCamera().getX()){//
-            position = new Point2D(camera.getPositionCamera().getX(),position.getY());//Gontrand atteint la limite de gauche, il a la meme position en X que la caméra
+        if(getGauche() < camera.getPositionCamera().getX()){
+            //Gontrand atteint la limite de gauche, il a la meme position en X que la caméra
+            position = new Point2D(camera.getPositionCamera().getX(),position.getY());
 
-            velocite = new Point2D(Math.max(0,velocite.getX()),velocite.getY());//0 permet d'empecher gontrand de sortir de la partie visisble avec la caméra
-
+            //0 permet d'empecher gontrand de sortir de la partie visisble avec la caméra
+            velocite = new Point2D(Math.max(0,velocite.getX()),velocite.getY());
         }
 
         gontrandSort();
@@ -101,11 +102,6 @@ public class PoissonGentil extends ElementsJeu{
         }
 
         return sort;
-    }
-
-    public Image gontrandMal(){
-        gontrandI = new ImageView("gontrand-outch.png");
-        return gontrandI.getImage();
     }
 
     public boolean enCollisionAvec(Antagonistes anta){
