@@ -132,8 +132,8 @@ public class JeuPoisson extends Application {
 
         rootJeu.setCenter(canvas);
 
-        scene.setOnKeyPressed(e -> {// evenement touche espace retour ecran acceuil
-            if (e.getCode() == KeyCode.SPACE)
+        scene.setOnKeyPressed(e -> {// evenement touche TAB retour ecran acceuil
+            if (e.getCode() == KeyCode.TAB)
                 ecranAcceuil(stage);
         });
 
@@ -152,7 +152,6 @@ public class JeuPoisson extends Application {
                 double deltaTemps = (time - dernierTime) * 1e-9;
                 partie.update(deltaTemps);
 
-                //partie.draw(context);
                 partie.draw(context);
 
                 dernierTime = time;

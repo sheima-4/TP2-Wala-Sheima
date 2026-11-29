@@ -10,7 +10,6 @@ public class EtoilesDeMer extends Projectiles{
 
     public EtoilesDeMer(Point2D position){
         super(position);
-        etoileDeMerI = new ImageView("etoile.png");
         HEIGHT = 35;
         WIDTH = 36;
         velocite = new Point2D(800, 0);
@@ -18,8 +17,8 @@ public class EtoilesDeMer extends Projectiles{
 
     @Override
     public void draw(GraphicsContext context, Camera camera) {
+        etoileDeMerI = new ImageView("etoile.png");
         Point2D positionEcran = camera.coordoEcran(position);
-
         context.drawImage(etoileDeMerI.getImage(), positionEcran.getX(), positionEcran.getY(), WIDTH, HEIGHT);
     }
 

@@ -11,11 +11,11 @@ import java.util.*;
 public class Partie {
     private PoissonGentil gontrand;
     ArrayList<Antagonistes> poissonsAntagonistes = new ArrayList<>();
-    private Projectiles projectiles;
+    ArrayList<Projectiles> projectiles = new ArrayList<>();
 
     int numeroNiveau = 1;
     double nSeconde;
-    double temps=0;// temps qui va s'écouler
+    double temps=0; //temps qui va s'écouler
 
     private Camera camera =  new Camera();
 
@@ -45,7 +45,7 @@ public class Partie {
         int nombreAntagonistes = r.nextInt(1,5);// ca va aller jusqu'a 4, sinon 5 peuvent s'alligner et faire comme un mur
 
         for(int i = 0; i < nombreAntagonistes; i++){
-            double apparitionX = camera.getPositionCamera().getX() + JeuPoisson.WIDTH;//pour que les antagonistes sortent consatamment de la droite quand la caméra bouge
+            double apparitionX = camera.getPositionCamera().getX() + JeuPoisson.WIDTH;//pour que les antagonistes sortent constamment de la droite quand la caméra bouge
 
             poissonsAntagonistes.add(new Antagonistes(new Point2D(apparitionX,0),numeroNiveau));
         }
@@ -57,8 +57,6 @@ public class Partie {
         nSeconde = 0.75 + (1 / Math.sqrt(numeroNiveau));
 
         FondDecor();
-
-        projectiles = new EtoilesDeMer(gontrand.getCentre());
     }
 
     public void update(double deltaTemps){
@@ -89,9 +87,12 @@ public class Partie {
             gontrand.testCollision(anta);
         }
 
+        /*
+
         if (Input.isKeyPressed(KeyCode.SPACE) == true) {
             projectiles.lancerProjectiles(gontrand, deltaTemps);
         }
+         */
     }
 
     public void draw(GraphicsContext context){
@@ -103,6 +104,7 @@ public class Partie {
         }
 
         gontrand.draw(context, camera);
+        //projectiles.draw(context, camera);
 
         for (int i = 0; i< poissonsAntagonistes.size(); i++){
             poissonsAntagonistes.get(i).draw(context, camera);

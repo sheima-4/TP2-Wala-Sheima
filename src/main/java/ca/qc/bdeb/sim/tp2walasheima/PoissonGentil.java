@@ -33,7 +33,6 @@ public class PoissonGentil extends ElementsJeu{
         Point2D positionEcran = camera.coordoEcran(position);
 
         context.drawImage(gontrandI.getImage(), positionEcran.getX(), positionEcran.getY(), WIDTH, HEIGHT);
-
     }
 
     public void update (double deltaTemps, Camera camera){

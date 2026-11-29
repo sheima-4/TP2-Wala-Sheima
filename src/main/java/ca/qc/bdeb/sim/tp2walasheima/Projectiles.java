@@ -11,7 +11,6 @@ public abstract class Projectiles extends ElementsJeu{
 
     public Projectiles(Point2D position){
         super(position);
-        //lors de la création d'un objet de la classe, mettre position comme étant gontrand.getCentre();
     }
 
     @Override
@@ -21,8 +20,7 @@ public abstract class Projectiles extends ElementsJeu{
         etoileDeMer(eJ, deltaTemps);
     }
 
-    //création d'un objet EtoilesDeMer au centre d'un élément du jeu quelconque. Dans ce cas
-    //ce serait Gontrand
+    //création d'un objet EtoilesDeMer au centre d'un élément du jeu quelconque. Dans ce cas ce serait Gontrand
     public void etoileDeMer(ElementsJeu eJ, double deltaTemps){
         var eDm = new EtoilesDeMer(eJ.getCentre());
         eDm.mouvement(deltaTemps);
