@@ -4,6 +4,7 @@ import javafx.geometry.*;
 import javafx.scene.*;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.*;
+import javafx.scene.paint.Color;
 
 import java.util.*;
 
@@ -71,6 +72,17 @@ public class Partie {
         for (int i = 0; i< poissonsAntagonistes.size(); i++){
             poissonsAntagonistes.get(i).draw(context, camera);
         }
+
+       // drawVies(context, camera);
     }
+
+     /*
+    public void drawVies(GraphicsContext context, Camera camera){
+        Point2D positionEcran = camera.coordoEcran(new Point2D(15, 20));
+
+        context.setFill(Color.WHITE);
+        context.fillRect(positionEcran.getX(), positionEcran.getY(), 150, 15);
+     }
+      */
 
 }
