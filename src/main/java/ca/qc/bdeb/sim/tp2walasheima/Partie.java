@@ -22,7 +22,8 @@ public class Partie {
     private ArrayList<Decor> decors = new ArrayList<>();
     private Color fondCouleur;
 
-    Random r = new Random();//pour 1 a 5 poisson appararait au hasard
+    //pour 1 a 5 poisson appararait au hasard
+    Random r = new Random();
 
     private void FondDecor(){
         fondCouleur = Color.hsb(r.nextDouble(190,271),0.84,1.0);
@@ -42,10 +43,12 @@ public class Partie {
     }
 
     private void AntagonistesHasard(){
-        int nombreAntagonistes = r.nextInt(1,5);// ca va aller jusqu'a 4, sinon 5 peuvent s'alligner et faire comme un mur
+        // ca va aller jusqu'a 4, sinon 5 peuvent s'alligner et faire comme un mur
+        int nombreAntagonistes = r.nextInt(1,5);
 
         for(int i = 0; i < nombreAntagonistes; i++){
-            double apparitionX = camera.getPositionCamera().getX() + JeuPoisson.WIDTH;//pour que les antagonistes sortent constamment de la droite quand la caméra bouge
+            //pour que les antagonistes sortent constamment de la droite quand la caméra bouge
+            double apparitionX = camera.getPositionCamera().getX() + JeuPoisson.WIDTH;
 
             poissonsAntagonistes.add(new Antagonistes(new Point2D(apparitionX,0),numeroNiveau));
         }
@@ -88,7 +91,6 @@ public class Partie {
         }
 
         /*
-
         if (Input.isKeyPressed(KeyCode.SPACE) == true) {
             projectiles.lancerProjectiles(gontrand, deltaTemps);
         }
@@ -104,10 +106,13 @@ public class Partie {
         }
 
         gontrand.draw(context, camera);
-        //projectiles.draw(context, camera);
 
         for (int i = 0; i< poissonsAntagonistes.size(); i++){
             poissonsAntagonistes.get(i).draw(context, camera);
+        }
+
+        for (int i = 0; i < projectiles.size(); i++){
+            projectiles.get(i).draw(context, camera);
         }
     }
 }

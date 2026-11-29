@@ -45,6 +45,7 @@ public class PoissonGentil extends ElementsJeu{
         velocite = new Point2D(Math.clamp(velocite.getX(), -300, 300),
                 Math.clamp(velocite.getY(), -300, 300));
 
+        //CAN DO A SWITCH
         if (haut)
             acceleration = new Point2D(acceleration.getX(), -1000);
         else if (bas)

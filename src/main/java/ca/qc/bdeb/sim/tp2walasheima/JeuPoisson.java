@@ -132,7 +132,7 @@ public class JeuPoisson extends Application {
 
         rootJeu.setCenter(canvas);
 
-        scene.setOnKeyPressed(e -> {// evenement touche TAB retour ecran acceuil
+        scene.setOnKeyPressed(e -> { //evenement touche TAB retour ecran acceuil
             if (e.getCode() == KeyCode.TAB)
                 ecranAcceuil(stage);
         });

@@ -22,7 +22,7 @@ public abstract class Projectiles extends ElementsJeu{
 
     //création d'un objet EtoilesDeMer au centre d'un élément du jeu quelconque. Dans ce cas ce serait Gontrand
     public void etoileDeMer(ElementsJeu eJ, double deltaTemps){
-        var eDm = new EtoilesDeMer(eJ.getCentre());
+        var eDm = new EtoilesDeMer(eJ.getCentre()); //enft le centre de eDm doit être le même que le centre de Gontrand
         eDm.mouvement(deltaTemps);
     }
 }
