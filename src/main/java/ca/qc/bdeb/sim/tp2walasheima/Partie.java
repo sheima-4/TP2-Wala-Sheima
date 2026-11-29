@@ -2,7 +2,6 @@ package ca.qc.bdeb.sim.tp2walasheima;
 
 import javafx.geometry.*;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.*;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.*;
@@ -15,7 +14,6 @@ import java.util.*;
 public class Partie {
     private PoissonGentil gontrand;
     ArrayList<Antagonistes> poissonsAntagonistes = new ArrayList<>();
-    ArrayList<Projectiles> projectiles = new ArrayList<>();
 
     int numeroNiveau = 1;
     double nSeconde;
@@ -35,10 +33,11 @@ public class Partie {
     //pour 1 a 5 poisson appararait au hasard
     Random r = new Random();
 
-    public void enPause() {
+    public void enPause(){
         pause = true;
     }
-    public void dePause() {
+
+    public void dePause(){
         pause = false;
     }
 
@@ -99,66 +98,57 @@ public class Partie {
     }
 
     public void update(double deltaTemps){
-
-
         if(!pause) {
+            gontrand.update(deltaTemps, camera);
+            camera.update(gontrand);
 
-        gontrand.update(deltaTemps, camera);
-        camera.update(gontrand);
+            temps += deltaTemps;
 
-        temps += deltaTemps;
-
-        if(temps >= nSeconde){
-            AntagonistesHasard();
-            temps = 0;
-        }
-        if (niveauTermine()) {
-            prochainNiveau();
-        } else {
-            if(temps >= nSeconde) {
+            if (temps >= nSeconde) {
                 AntagonistesHasard();
                 temps = 0;
             }
+            if (niveauTermine()) {
+                prochainNiveau();
+            } else {
+                if (temps >= nSeconde) {
+                    AntagonistesHasard();
+                    temps = 0;
+                }
 
-            if (niveau) {
-                tempsNiveau += deltaTemps;
+                if (niveau) {
+                    tempsNiveau += deltaTemps;
 
-                if(tempsNiveau>=4){
-                    niveau = false;
+                    if (tempsNiveau >= 4) {
+                        niveau = false;
+                    }
                 }
             }
-        }
-        //Supprime les antagonistes quand ils ne sont plus sur l'écran
-        for (int i=0;i< poissonsAntagonistes.size(); i++){
-            Antagonistes anta =  poissonsAntagonistes.get(i);
+            //Supprime les antagonistes quand ils ne sont plus sur l'écran
+            for (int i = 0; i < poissonsAntagonistes.size(); i++) {
+                Antagonistes anta = poissonsAntagonistes.get(i);
 
-            anta.update(deltaTemps);
+                anta.update(deltaTemps);
 
-            if(anta.antagonisteSortEcran(camera)){
-                poissonsAntagonistes.remove(i);
-                i--;// nouvelle élément va être vérifier
+                if (anta.antagonisteSortEcran(camera)) {
+                    poissonsAntagonistes.remove(i);
+                    i--;// nouvelle élément va être vérifier
+                }
+
             }
 
+            for (Antagonistes anta : poissonsAntagonistes) {
+                gontrand.testCollision(anta);
+            }
         }
 
-        for(Antagonistes anta : poissonsAntagonistes){
-            gontrand.testCollision(anta);
-        }
-
-        }
-
-        if(Input.toucheAppuyer(KeyCode.P)) {
-            if (pause) {
-                dePause();//reprend le jeu
+        if(Input.toucheAppuyer(KeyCode.P)){
+            if (pause){
+                dePause(); //reprend le jeu
             } else {
                 enPause();
             }
         }
-        /*
-        if (Input.isKeyPressed(KeyCode.SPACE) == true) {
-            projectiles.lancerProjectiles(gontrand, deltaTemps);
-        }
-         */
     }
 
     public void draw(GraphicsContext context){
@@ -173,10 +163,6 @@ public class Partie {
 
         for (int i = 0; i< poissonsAntagonistes.size(); i++){
             poissonsAntagonistes.get(i).draw(context, camera);
-        }
-
-        for (int i = 0; i < projectiles.size(); i++){
-            projectiles.get(i).draw(context, camera);
         }
 
         if(niveau){
@@ -202,4 +188,5 @@ public class Partie {
             context.fillText(pauseText.getText(),JeuPoisson.WIDTH/2.0,JeuPoisson.HEIGHT/2.0);
         }
     }
+
 }

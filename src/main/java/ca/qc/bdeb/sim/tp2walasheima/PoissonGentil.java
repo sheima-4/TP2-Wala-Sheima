@@ -1,5 +1,6 @@
 package ca.qc.bdeb.sim.tp2walasheima;
 
+import javafx.animation.AnimationTimer;
 import javafx.geometry.Point2D;
 import javafx.scene.Scene;
 import javafx.scene.canvas.GraphicsContext;
@@ -45,7 +46,6 @@ public class PoissonGentil extends ElementsJeu{
         velocite = new Point2D(Math.clamp(velocite.getX(), -300, 300),
                 Math.clamp(velocite.getY(), -300, 300));
 
-        //CAN DO A SWITCH
         if (haut)
             acceleration = new Point2D(acceleration.getX(), -1000);
         else if (bas)
@@ -116,6 +116,7 @@ public class PoissonGentil extends ElementsJeu{
     public void testCollision(Antagonistes anta){
         if (this.enCollisionAvec(anta)){
             gontrandI = new ImageView("gontrand-outch.png");
+            clignote();
         }
     }
 
@@ -126,27 +127,22 @@ public class PoissonGentil extends ElementsJeu{
 
         gontrandI = new ImageView("gontrand.png");
     }
-    /*
-    public void clignote(double deltaTemps){
-        double temps = 0;
-        while (temps < deltaTemps){
-            gontrand.setOpacity(1);
-            gontrand = new ImageView("gontrand-avant.png");
-            temps += 0.25;
-            gontrand = new ImageView("gontrand-outch.png");
-            gontrand.setOpacity(0.5);
-        }
 
+    public void clignote(){
+        AnimationTimer timer = new AnimationTimer() {
+            private long dernierTime = System.nanoTime();
+            @Override
+            public void handle(long time) {
+                double deltaTemps = (time - dernierTime) * 1e-9;
+                do{
+                    gontrandI = new ImageView("gontrand-outch.png");
+                    gontrandI.setOpacity(0.25);
+                    gontrandI.setOpacity(1);
+                }while ((deltaTemps < 2) && (deltaTemps%0.25 == 0));
+            }
+        };
+
+        timer.start();
     }
-    */
-
-    /*long dernierTime = System.nanoTime();
-         long time = 0;
-
-         double deltaTemps = (time - dernierTime) * 1e-9;
-          while(deltaTemps <= 2){
-
-      }
-    */
 
 }

@@ -36,9 +36,9 @@ public class Antagonistes extends ElementsJeu{
 
         //détermine si le poisson va vers le haut ou vers le bas dépendemment du signe de la vitesse en y
         if(r.nextBoolean()==true){
-            velociteY= velociteY;//vitesse en y reste positif
+            velociteY = velociteY;//vitesse en y reste positif
         } else {
-            velociteY= -velociteY;// vitesse en y est négatif
+            velociteY = -velociteY;// vitesse en y est négatif
         }
 
         velocite = new Point2D(velociteX, velociteY);
