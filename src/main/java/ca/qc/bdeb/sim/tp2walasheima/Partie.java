@@ -3,6 +3,7 @@ package ca.qc.bdeb.sim.tp2walasheima;
 import javafx.geometry.*;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.*;
+import javafx.scene.input.KeyCode;
 import javafx.scene.paint.*;
 
 import java.util.*;
@@ -10,6 +11,7 @@ import java.util.*;
 public class Partie {
     private PoissonGentil gontrand;
     ArrayList<Antagonistes> poissonsAntagonistes = new ArrayList<>();
+    private Projectiles projectiles;
 
     int numeroNiveau = 1;
     double nSeconde;
@@ -55,6 +57,8 @@ public class Partie {
         nSeconde = 0.75 + (1 / Math.sqrt(numeroNiveau));
 
         FondDecor();
+
+        projectiles = new EtoilesDeMer(gontrand.getCentre());
     }
 
     public void update(double deltaTemps){
@@ -83,6 +87,10 @@ public class Partie {
 
         for(Antagonistes anta : poissonsAntagonistes){
             gontrand.testCollision(anta);
+        }
+
+        if (Input.isKeyPressed(KeyCode.SPACE) == true) {
+            projectiles.lancerProjectiles(gontrand, deltaTemps);
         }
     }
 

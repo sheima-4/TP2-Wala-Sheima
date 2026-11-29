@@ -10,29 +10,29 @@ import javafx.scene.input.KeyCode;
 import java.security.Key;
 
 public class PoissonGentil extends ElementsJeu{
-    final static double WIDTH = 102;
-    final static double HEIGHT = 90;
     private ImageView gontrandI;
     private double rayonX = WIDTH/2;
     private double rayonY = HEIGHT/2;
 
+
     public PoissonGentil(Point2D position){
         super(position);
         gontrandI = new ImageView("gontrand.png");
-        taille = new Point2D(WIDTH, HEIGHT);
         gontrandI.isPreserveRatio();
+        WIDTH = 102;
+        HEIGHT = 90;
+        taille = new Point2D(WIDTH, HEIGHT);
         velocite = VELOCITE_INITIALE;
         acceleration = ACCELERATION_INITIALE;
     }
 
     public Point2D getPosition(){ return position; }
-
     public Point2D getTaille(){ return taille; }
 
     public void draw(GraphicsContext context, Camera camera){
         Point2D positionEcran = camera.coordoEcran(position);
 
-        context.drawImage(gontrandI.getImage(), positionEcran.getX(), positionEcran.getY(), taille.getX(), taille.getY());
+        context.drawImage(gontrandI.getImage(), positionEcran.getX(), positionEcran.getY(), WIDTH, HEIGHT);
 
     }
 
