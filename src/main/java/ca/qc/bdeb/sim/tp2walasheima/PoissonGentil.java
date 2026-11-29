@@ -119,6 +119,13 @@ public class PoissonGentil extends ElementsJeu{
         }
     }
 
+    public void reinitialiserGontrand(){
+        position = new Point2D(0,(JeuPoisson.HEIGHT-HEIGHT)/2);
+        velocite = VELOCITE_INITIALE;
+        acceleration = ACCELERATION_INITIALE;
+
+        gontrandI = new ImageView("gontrand.png");
+    }
     /*
     public void clignote(double deltaTemps){
         double temps = 0;

@@ -28,7 +28,7 @@ public class Camera {
         double positionGontrand = gontrand.getPosition().getX();
         double limiteGontrandMonde = largeurEcran /5.0;
         double largeurNiveau = largeurEcran * 8;
-        double positionMaxCamera =largeurNiveau - largeurEcran; //LA CLEFFF  des notes de cours:  ⃗xcamera= ⃗xobjet-xecran
+        double positionMaxCamera =largeurNiveau - largeurEcran; //Des notes de cours:  ⃗xcamera= ⃗xobjet-xecran
 
         if(positionGontrand > positionCamera.getX() + limiteGontrandMonde){
 
@@ -41,9 +41,13 @@ public class Camera {
             //empeche la caméra de reculer
             positionXCam = Math.max(positionCamera.getX(), positionXCam);// prend la plus grande valeur
 
-            positionCamera = new Point2D(positionXCam,positionCamera.getY());
+            positionCamera = new Point2D(positionXCam,0);
 
         }
+    }
+
+    public void reinitialiserCam(){//pour chaque début de niveau
+        positionCamera = new Point2D(0,0);
     }
 
     public void draw(GraphicsContext context, Camera camera){
