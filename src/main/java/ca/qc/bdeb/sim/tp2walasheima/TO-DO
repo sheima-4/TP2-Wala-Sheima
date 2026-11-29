@@ -71,3 +71,20 @@ TO-DO:
     [] Quand Gontrand touche le baril, baril-ouvert.png.
     [] Position x du baril est choisie au hasard au début de chaque niveau, horizontalement entre 1/5 et 4/5
     []
+
+[]Débogage
+    [] D pour activer/désactiver débug
+    []rectanlgle en jaune context.strokeRect() de poissons ET projectile
+    []Vérifie si cam est bien (voir instructions plus détails)
+    []Texte sous barre de vie (Nb anta, nb projectile, position gontrand)
+    []PAS de rectangle pour les éléments du décor
+    []débogage logique jeu (voir instructions plus détails)
+
+        Débogage champ électrique
+         []
+         []
+         []
+         []
+         []
+         []
+         []
