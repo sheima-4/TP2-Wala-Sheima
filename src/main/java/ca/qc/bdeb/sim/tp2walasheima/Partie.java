@@ -2,6 +2,7 @@ package ca.qc.bdeb.sim.tp2walasheima;
 
 import javafx.geometry.*;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.*;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.*;
@@ -29,13 +30,23 @@ public class Partie {
     private double tempsNiveau =0;
     private boolean niveau = true;
 
+    private boolean pause = false;
+
     //pour 1 a 5 poisson appararait au hasard
     Random r = new Random();
-    private boolean niveauTermine(){//si le coté droit de gontrand atteint la fin du niveau
+
+    public void enPause() {
+        pause = true;
+    }
+    public void dePause() {
+        pause = false;
+    }
+
+    public boolean niveauTermine(){//si le coté droit de gontrand atteint la fin du niveau
         return gontrand.getDroite() >= largeurNiveau;
     }
 
-    private void prochainNiveau(){//réinitatialise pratiquement tous
+    public void prochainNiveau(){//réinitatialise pratiquement tous
         numeroNiveau++;
 
         gontrand.reinitialiserGontrand();
@@ -50,7 +61,7 @@ public class Partie {
         niveau =  true;
     }
 
-    private void FondDecor(){
+    public void FondDecor(){
         fondCouleur = Color.hsb(r.nextDouble(190,271),0.84,1.0);
         decors.clear();
 
@@ -67,7 +78,7 @@ public class Partie {
         }
     }
 
-    private void AntagonistesHasard(){
+    public void AntagonistesHasard(){
         // ca va aller jusqu'a 4, sinon 5 peuvent s'alligner et faire comme un mur
         int nombreAntagonistes = r.nextInt(1,5);
 
@@ -85,10 +96,13 @@ public class Partie {
         nSeconde = 0.75 + (1 / Math.sqrt(numeroNiveau));
 
         FondDecor();
-
     }
 
     public void update(double deltaTemps){
+
+
+        if(!pause) {
+
         gontrand.update(deltaTemps, camera);
         camera.update(gontrand);
 
@@ -131,6 +145,15 @@ public class Partie {
             gontrand.testCollision(anta);
         }
 
+        }
+
+        if(Input.toucheAppuyer(KeyCode.P)) {
+            if (pause) {
+                dePause();//reprend le jeu
+            } else {
+                enPause();
+            }
+        }
         /*
         if (Input.isKeyPressed(KeyCode.SPACE) == true) {
             projectiles.lancerProjectiles(gontrand, deltaTemps);
@@ -164,6 +187,19 @@ public class Partie {
             context.setTextAlign(TextAlignment.CENTER);
 
             context.fillText(niveauText.getText(),JeuPoisson.WIDTH/2.0,JeuPoisson.HEIGHT/2.0);
+        }
+
+        if (pause){
+            context.setFill(Color.rgb(0,0,0,0.5));// trouver sur le site Oracle Help Center: https://docs.oracle.com/javase/8/javafx/api/javafx/scene/paint/Color.html
+            context.fillRect(0,0, JeuPoisson.WIDTH, JeuPoisson.HEIGHT);
+
+            context.setFill(Color.WHITE);
+            context.setFont(new Font("Arial", 45));
+
+            Text pauseText = new Text("PAUSE");
+            context.setTextAlign(TextAlignment.CENTER);
+
+            context.fillText(pauseText.getText(),JeuPoisson.WIDTH/2.0,JeuPoisson.HEIGHT/2.0);
         }
     }
 }

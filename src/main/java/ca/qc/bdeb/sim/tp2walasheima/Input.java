@@ -20,5 +20,11 @@ public class Input {
             touches.remove(code);
     }
 
-
+    public static boolean toucheAppuyer(KeyCode code){
+        if (touches.contains(code)){
+            touches.remove(code);
+            return true;
+        }
+        return false;
+    }
 }
