@@ -20,8 +20,8 @@ public class Antagonistes extends ElementsJeu{
         super(new Point2D(position.getX(),(0.2 + Math.random() * (0.8 - 0.2) )*JeuPoisson.HEIGHT));// Math.random car c'est une méthode statique qui peut être utilisé dans un super
 
 
-        int numeroPoisson = r.nextInt(1,4);
-        image = new Image("poisson" + numeroPoisson+ ".png");
+        int numeroPoisson = r.nextInt(1,6);
+        image = new Image("poisson" + numeroPoisson + ".png");
 
         //hauteur
         double tailleY= 50 +( r.nextDouble() * (WIDTH - 50));

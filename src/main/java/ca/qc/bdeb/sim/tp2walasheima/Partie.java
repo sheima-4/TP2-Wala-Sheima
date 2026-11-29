@@ -1,12 +1,15 @@
 package ca.qc.bdeb.sim.tp2walasheima;
 
 import javafx.geometry.*;
-import javafx.scene.*;
+import javafx.scene.Scene;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.*;
-import javafx.scene.paint.Color;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Random;
+import static ca.qc.bdeb.sim.tp2walasheima.JeuPoisson.HEIGHT;
+import static ca.qc.bdeb.sim.tp2walasheima.JeuPoisson.WIDTH;
 
 public class Partie {
     private PoissonGentil gontrand;
@@ -48,20 +51,20 @@ public class Partie {
         }
 
         //Supprime les antagonistes quand ils ne sont plus sur l'écran
-        for (int i=0; i< poissonsAntagonistes.size(); i++){
+        for (int i=0;i< poissonsAntagonistes.size(); i++){
             Antagonistes anta =  poissonsAntagonistes.get(i);
 
             anta.update(deltaTemps);
 
             if(anta.antagonisteSortEcran(camera)){
                 poissonsAntagonistes.remove(i);
-                i--; // nouvelle élément va être vérifier
+                i--;// nouvelle élément va être vérifier
             }
 
         }
 
         for(Antagonistes anta : poissonsAntagonistes){
-            gontrand.testCollision(anta);
+            testCollision(gontrand, anta);
         }
     }
 
@@ -72,17 +75,20 @@ public class Partie {
         for (int i = 0; i< poissonsAntagonistes.size(); i++){
             poissonsAntagonistes.get(i).draw(context, camera);
         }
-
-       // drawVies(context, camera);
     }
 
-     /*
-    public void drawVies(GraphicsContext context, Camera camera){
-        Point2D positionEcran = camera.coordoEcran(new Point2D(15, 20));
+    public void testCollision(PoissonGentil pG, Antagonistes anta){
+        if(enCollision(pG, anta)){
+            gontrand.gontrandMal();
+        }
+    }
 
-        context.setFill(Color.WHITE);
-        context.fillRect(positionEcran.getX(), positionEcran.getY(), 150, 15);
-     }
-      */
+    public boolean enCollision(ElementsJeu eJ1, ElementsJeu eJ2){
+        var difference = eJ1.position.subtract(eJ2.position);
 
+        double distanceCarre = difference.dotProduct(difference);
+        double sommeRayons = eJ1.rayonX + eJ2.rayonX;
+
+        return distanceCarre < sommeRayons * sommeRayons;
+    }
 }

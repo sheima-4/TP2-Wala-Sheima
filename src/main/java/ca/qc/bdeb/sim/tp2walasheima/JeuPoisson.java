@@ -164,7 +164,6 @@ public class JeuPoisson extends Application {
         stage.show();
     }
 
-
     @Override
     public void start(Stage stage) throws IOException {
         var root = new BorderPane();
@@ -173,7 +172,6 @@ public class JeuPoisson extends Application {
 
         ecranAcceuil(stage);
     }
-
 
     public void toucheAppuyee(Scene scene) {
 
