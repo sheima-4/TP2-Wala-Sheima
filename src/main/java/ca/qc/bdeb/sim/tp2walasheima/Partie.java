@@ -132,9 +132,10 @@ public class Partie {
 
             if(lancer){
                 creeProjectile(gontrand);
-                for (Projectiles p : projectiles){
-                    p.update(deltaTemps);
-                }
+            }
+
+            for (Projectiles p : projectiles){
+                p.update(deltaTemps);
             }
 
             //Supprime les antagonistes quand ils ne sont plus sur l'écran
@@ -219,7 +220,7 @@ public class Partie {
         }
     }
 
-    public Projectiles creeProjectile(PoissonGentil g){
+    public void creeProjectile(PoissonGentil g){
         //positions centre de gontrand
         double positionCentreXg = g.getPosition().getX() + g.getRayonX();
         double positionCentreYg = g.getPosition().getY() + g.getRayonY();
@@ -231,8 +232,6 @@ public class Partie {
         var projectile = new EtoilesDeMer(new Point2D(positionXp, positionYp));
 
         projectiles.add(projectile);
-
-        return projectile;
     }
 
 }
