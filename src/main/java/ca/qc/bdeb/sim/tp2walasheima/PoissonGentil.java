@@ -40,8 +40,10 @@ public class PoissonGentil extends ElementsJeu {
     public void draw(GraphicsContext context, Camera camera) {
         Point2D positionEcran = camera.coordoEcran(position);
 
-        //context.setGlobalAlpha(gontrandI.getOpacity());// Pour la transparence, vu dans le site suivant: https://zetcode.com/gui/javafx/canvas/ bruh ca fait rien
+        context.setGlobalAlpha(gontrandI.getOpacity());// Pour la transparence, vu dans le site suivant: https://zetcode.com/gui/javafx/canvas/ bruh ca fait rien
         context.drawImage(gontrandI.getImage(), positionEcran.getX(), positionEcran.getY(), WIDTH, HEIGHT);
+
+        context.setGlobalAlpha(1);
     }
 
     public void update(double deltaTemps, Camera camera) {
@@ -155,7 +157,7 @@ public class PoissonGentil extends ElementsJeu {
             gontrandI = new ImageView("gontrand.png");
             gontrandI.setOpacity(1);
 
-        } else if (tempsImpact >= 2) {
+        } else if (tempsImpact >= 0.2) {
             transparentToucher = !transparentToucher;
             tempsImpact = 0;
 
