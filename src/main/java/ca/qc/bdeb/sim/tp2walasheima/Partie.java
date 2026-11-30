@@ -19,7 +19,6 @@ public class Partie {
     double nSeconde;
     double cSeconde; //temps gontrand clignote
     double temps=0; //temps qui va s'écouler pour un niveau
-    double tempsG = 0; //temps qui va s'écouler depuis un collision entre gontrand et antagoniste
     double tempsImpact;
 
     private Camera camera =  new Camera();

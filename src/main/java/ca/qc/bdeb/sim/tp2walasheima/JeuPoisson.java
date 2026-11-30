@@ -58,7 +58,10 @@ public class JeuPoisson extends Application {
         });
 
         //ferme programme quand touche esc appuyé
-        toucheAppuyee(scene);
+        scene.setOnKeyPressed(e -> {
+            if (e.getCode() == KeyCode.ESCAPE)
+                Platform.exit();
+        });
 
         stage.getIcons().add(new Image("gontrand.png"));
         stage.setTitle("Gontrand le Flétant");
@@ -121,6 +124,11 @@ public class JeuPoisson extends Application {
             ecranAcceuil(stage);
         });
 
+        scene.setOnKeyPressed(e -> { //evenement touche ESCAPE retour ecran acceuil
+            if (e.getCode() == KeyCode.ESCAPE)
+                ecranAcceuil(stage);
+        });
+
         stage.setScene(scene);
         stage.show();
     }
@@ -132,16 +140,13 @@ public class JeuPoisson extends Application {
 
         rootJeu.setCenter(canvas);
 
-        scene.setOnKeyPressed(e -> { //evenement touche TAB retour ecran acceuil
-            if (e.getCode() == KeyCode.TAB)
-                ecranAcceuil(stage);
+        scene.setOnKeyPressed(e -> {
+            if (e.getCode() == KeyCode.ESCAPE) { ecranAcceuil(stage); }
+            else{ toucheAppuyee(scene); }
         });
-
         var context = canvas.getGraphicsContext2D();
 
         Partie partie = new Partie();
-
-        toucheAppuyee(scene);
 
         //mouvements
         AnimationTimer timer = new AnimationTimer() {
@@ -175,8 +180,7 @@ public class JeuPoisson extends Application {
     public void toucheAppuyee(Scene scene) {
 
         scene.setOnKeyPressed((e) -> {
-            if (e.getCode() == KeyCode.ESCAPE) { Platform.exit();}
-            else { Input.setKeyPressed(e.getCode(), true); }
+            Input.setKeyPressed(e.getCode(), true);
         });
 
         scene.setOnKeyReleased((e) -> {
