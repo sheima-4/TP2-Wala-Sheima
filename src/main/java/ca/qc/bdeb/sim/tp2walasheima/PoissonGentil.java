@@ -10,13 +10,15 @@ import javafx.scene.input.KeyCode;
 
 import java.security.Key;
 
-public class PoissonGentil extends ElementsJeu{
+public class PoissonGentil extends ElementsJeu {
     private ImageView gontrandI;
-    private double rayonX = WIDTH/2;
-    private double rayonY = HEIGHT/2;
+    private double clignoteSeconde;
+    private boolean clignote = false;
+    private boolean transparentToucher = false;
+    private double tempsImpact;
 
 
-    public PoissonGentil(Point2D position){
+    public PoissonGentil(Point2D position) {
         super(position);
         gontrandI = new ImageView("gontrand.png");
         gontrandI.isPreserveRatio();
@@ -27,16 +29,22 @@ public class PoissonGentil extends ElementsJeu{
         acceleration = ACCELERATION_INITIALE;
     }
 
-    public Point2D getPosition(){ return position; }
-    public Point2D getTaille(){ return taille; }
+    public Point2D getPosition() {
+        return position;
+    }
 
-    public void draw(GraphicsContext context, Camera camera){
+    public Point2D getTaille() {
+        return taille;
+    }
+
+    public void draw(GraphicsContext context, Camera camera) {
         Point2D positionEcran = camera.coordoEcran(position);
 
+        //context.setGlobalAlpha(gontrandI.getOpacity());// Pour la transparence, vu dans le site suivant: https://zetcode.com/gui/javafx/canvas/ bruh ca fait rien
         context.drawImage(gontrandI.getImage(), positionEcran.getX(), positionEcran.getY(), WIDTH, HEIGHT);
     }
 
-    public void update (double deltaTemps, Camera camera){
+    public void update(double deltaTemps, Camera camera) {
         boolean haut = Input.isKeyPressed(KeyCode.UP);
         boolean bas = Input.isKeyPressed(KeyCode.DOWN);
         boolean droite = Input.isKeyPressed(KeyCode.RIGHT);
@@ -67,36 +75,41 @@ public class PoissonGentil extends ElementsJeu{
         updatePhysique(deltaTemps);
 
         //Permet a Gontrand de reculer mais pas la caméra
-        if(getGauche() < camera.getPositionCamera().getX()){
+        if (getGauche() < camera.getPositionCamera().getX()) {
             //Gontrand atteint la limite de gauche, il a la meme position en X que la caméra
-            position = new Point2D(camera.getPositionCamera().getX(),position.getY());
+            position = new Point2D(camera.getPositionCamera().getX(), position.getY());
 
             //0 permet d'empecher gontrand de sortir de la partie visisble avec la caméra
-            velocite = new Point2D(Math.max(0,velocite.getX()),velocite.getY());
+            velocite = new Point2D(Math.max(0, velocite.getX()), velocite.getY());
         }
 
         gontrandSort();
 
-        if(Math.abs(velocite.magnitude()) != 0){
-            gontrandI = new ImageView("gontrand-avant.png");
-        } else {
-            gontrandI = new ImageView("gontrand.png");
+        if (!clignote) {
+            if (Math.abs(velocite.magnitude()) != 0) {
+                gontrandI = new ImageView("gontrand-avant.png");
+            } else {
+                gontrandI = new ImageView("gontrand.png");
+            }
+        }
+        if (clignote){
+            clignote(deltaTemps);
         }
     }
 
     //pour éviter que Gontrand sort de l'écran
-    public boolean gontrandSort(){
+    public boolean gontrandSort() {
         boolean sort = false;
-        if(getBas() >= JeuPoisson.HEIGHT) {
+        if (getBas() >= JeuPoisson.HEIGHT) {
             sort = true;
             velocite = new Point2D(30, -30);
-        } else if(getHaut() <= 0) {
+        } else if (getHaut() <= 0) {
             sort = true;
             velocite = new Point2D(30, +30);
-        } else if(getDroite() >= JeuPoisson.WIDTH * 8) {// multiplié par huit, car c'est la largeur totale du niveau cela permet à Gontran d'accéder au prochain niveau
+        } else if (getDroite() >= JeuPoisson.WIDTH * 8) {// multiplié par huit, car c'est la largeur totale du niveau cela permet à Gontran d'accéder au prochain niveau
             sort = true;
             velocite = new Point2D(-30, 30);
-        } else if(getGauche() <= 0) {
+        } else if (getGauche() <= 0) {
             sort = true;
             velocite = new Point2D(+30, 30);
         }
@@ -104,35 +117,59 @@ public class PoissonGentil extends ElementsJeu{
         return sort;
     }
 
-    public boolean enCollisionAvec(Antagonistes anta){
-        var difference = position.subtract(anta.position);
-
-        double distanceCarre = difference.dotProduct(difference);
-        double sommeRayons =  this.rayonX + anta.getRayonX();
-
-        return distanceCarre < sommeRayons * sommeRayons;
+    public boolean enCollisionAvec(Antagonistes anta) {
+        return getDroite() > anta.getGauche()
+                && getGauche() < anta.getDroite()
+                && getHaut() < anta.getBas()
+                && getBas() > anta.getHaut();
     }
 
-    public void reinitialiserGontrand(){
-        position = new Point2D(0,(JeuPoisson.HEIGHT-HEIGHT)/2);
+    public void reinitialiserGontrand() {
+        position = new Point2D(0, (JeuPoisson.HEIGHT - HEIGHT) / 2);
         velocite = VELOCITE_INITIALE;
         acceleration = ACCELERATION_INITIALE;
 
         gontrandI = new ImageView("gontrand.png");
     }
 
-    public void clignote(double tempsImpact, double deltaTemps){
+    public boolean enClignote() {
+        return clignote;
+    }
+
+    public void clignotage() {//Gontrand commence a clignoter quand toucher
+        clignote = true;
+        clignoteSeconde = 0;
+        tempsImpact = 0;
+        transparentToucher = false;
         gontrandI = new ImageView("gontrand-outch.png");
-        do{
-            gontrandI.setOpacity(0.25);
+    }
+
+    public void clignote(double deltaTemps) {
+        clignoteSeconde += deltaTemps;
+        tempsImpact += deltaTemps;
+
+        if (clignoteSeconde >= 2) {
+            clignote = false;
+            clignoteSeconde = 0;
+            tempsImpact = 0;
+            gontrandI = new ImageView("gontrand.png");
             gontrandI.setOpacity(1);
-        }while(deltaTemps<tempsImpact);
+
+        } else if (tempsImpact >= 2) {
+            transparentToucher = !transparentToucher;
+            tempsImpact = 0;
+
+            if (transparentToucher) {
+                gontrandI.setOpacity(0.25);
+            } else {
+                gontrandI.setOpacity(1);
+            }
+        }
+/*
+        public void debogageGontrand (GraphicsContext context, Camera camera){
+            Point2D positionEcran = camera.coordoEcran(position);
+            context.strokeRect(positionEcran.getX(), positionEcran.getY(), WIDTH, HEIGHT);
+        }*/
 
     }
-
-    public void debogageGontrand(GraphicsContext context, Camera camera){
-        Point2D positionEcran = camera.coordoEcran(position);
-        context.strokeRect(positionEcran.getX(), positionEcran.getY(), WIDTH, HEIGHT);
-    }
-
 }

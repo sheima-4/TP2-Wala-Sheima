@@ -146,9 +146,8 @@ public class Partie {
             }
 
             for (Antagonistes anta : poissonsAntagonistes) {
-                if(gontrand.enCollisionAvec(anta)){
-                    tempsImpact = deltaTemps + cSeconde;
-                    gontrand.clignote(tempsImpact, deltaTemps);
+                if(gontrand.enCollisionAvec(anta) && !gontrand.enClignote()){
+                    gontrand.clignotage();
                 }
                 System.out.println(gontrand.enCollisionAvec(anta)); //débug
             }
@@ -172,7 +171,7 @@ public class Partie {
         }
 
         gontrand.draw(context, camera);
-        gontrand.debogageGontrand(context, camera);
+        //gontrand.debogageGontrand(context, camera);
 
         for (int i = 0; i< poissonsAntagonistes.size(); i++){
             poissonsAntagonistes.get(i).draw(context, camera);

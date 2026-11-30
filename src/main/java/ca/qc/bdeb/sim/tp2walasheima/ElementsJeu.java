@@ -8,8 +8,6 @@ public abstract class ElementsJeu {
     public static final Point2D ACCELERATION_INITIALE = new Point2D(0,0);
     protected double HEIGHT;
     protected double WIDTH;
-    protected double rayonX = WIDTH/2;
-    protected double rayonY = HEIGHT/2;
 
     //positions
     protected Point2D position;
@@ -29,6 +27,13 @@ public abstract class ElementsJeu {
     protected void updatePhysique(double deltaTemps){
         velocite = velocite.add(acceleration.multiply(deltaTemps));
         position = position.add(velocite.multiply(deltaTemps));
+    }
+
+    public double getRayonX(){
+        return taille.getX()/2.0;
+    }
+    public double getRayonY(){
+        return taille.getY()/2.0;
     }
 
     //vérifie la position de l'objet

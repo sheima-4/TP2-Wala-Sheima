@@ -67,8 +67,6 @@ public class Antagonistes extends ElementsJeu{
 
     }
 
-    public double getRayonX(){ return rayonX; }
-
     public void debogageAnta(GraphicsContext context, Camera camera){
         Point2D positionEcran = camera.coordoEcran(position);
         context.strokeRect(positionEcran.getX(), positionEcran.getY(), WIDTH, HEIGHT);
