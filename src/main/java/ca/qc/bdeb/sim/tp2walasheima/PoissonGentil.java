@@ -204,6 +204,8 @@ public class PoissonGentil extends ElementsJeu {
     }
     public void debogageGontrand (GraphicsContext context, Camera camera){
         Point2D positionEcran = camera.coordoEcran(position);
+
+        context.setStroke(Color.YELLOW);
         context.strokeRect(positionEcran.getX(), positionEcran.getY(), WIDTH, HEIGHT);
     }
 }

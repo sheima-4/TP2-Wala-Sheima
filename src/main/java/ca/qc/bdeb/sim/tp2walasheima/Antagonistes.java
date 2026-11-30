@@ -71,7 +71,7 @@ public class Antagonistes extends ElementsJeu{
 
     public void debogageAnta(GraphicsContext context, Camera camera){
         Point2D positionEcran = camera.coordoEcran(position);
-        context.setStroke(Color.GOLD);
+        context.setStroke(Color.YELLOW);
         context.strokeRect(positionEcran.getX(), positionEcran.getY(), taille.getX(), taille.getY());
     }
 

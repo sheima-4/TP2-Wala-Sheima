@@ -37,6 +37,7 @@ public class Partie {
     private boolean partieFini = false;
     private double tempsAffichageFinpartie =0;
 
+    private boolean debug =  false;
 
     //pour 1 a 5 poisson appararait au hasard
     Random r = new Random();
@@ -188,6 +189,10 @@ public class Partie {
                 gontrand.reinitialiserVie();
             }
 
+            if(Input.toucheAppuyer(KeyCode.D)){
+                debug = true;
+            }
+
             if(Input.toucheAppuyer(KeyCode.SPACE)){
                 lancer = true;
             } else {
@@ -205,11 +210,18 @@ public class Partie {
         }
 
         gontrand.draw(context, camera);
-        //gontrand.debogageGontrand(context, camera);
+
+        if(debug){
+            gontrand.debogageGontrand(context, camera);
+        }
 
         for (int i = 0; i< poissonsAntagonistes.size(); i++){
             poissonsAntagonistes.get(i).draw(context, camera);
-            //poissonsAntagonistes.get(i).debogageAnta(context, camera);
+
+            if(debug){
+                poissonsAntagonistes.get(i).debogageAnta(context, camera);
+            }
+
         }
 
         if(niveau){
