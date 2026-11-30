@@ -113,14 +113,6 @@ public class PoissonGentil extends ElementsJeu{
         return distanceCarre < sommeRayons * sommeRayons;
     }
 
-   /* public void testCollision(Antagonistes anta){
-        if (this.enCollisionAvec(anta)){
-            gontrandI = new ImageView("gontrand-outch.png");
-            clignote();
-        }
-    }
-    */
-
     public void reinitialiserGontrand(){
         position = new Point2D(0,(JeuPoisson.HEIGHT-HEIGHT)/2);
         velocite = VELOCITE_INITIALE;
@@ -136,6 +128,11 @@ public class PoissonGentil extends ElementsJeu{
             gontrandI.setOpacity(1);
         }while(deltaTemps<tempsImpact);
 
+    }
+
+    public void debogageGontrand(GraphicsContext context, Camera camera){
+        Point2D positionEcran = camera.coordoEcran(position);
+        context.strokeRect(positionEcran.getX(), positionEcran.getY(), WIDTH, HEIGHT);
     }
 
 }

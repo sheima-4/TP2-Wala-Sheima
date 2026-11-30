@@ -14,6 +14,7 @@ import java.util.*;
 public class Partie {
     private PoissonGentil gontrand;
     ArrayList<Antagonistes> poissonsAntagonistes = new ArrayList<>();
+    private Projectiles projectiles;
 
     int numeroNiveau = 1;
     double nSeconde;
@@ -129,6 +130,7 @@ public class Partie {
             }
 
 
+            projectiles = new EtoilesDeMer(new Point2D(0,0), gontrand);
 
             //Supprime les antagonistes quand ils ne sont plus sur l'écran
             for (int i = 0; i < poissonsAntagonistes.size(); i++) {
@@ -148,6 +150,7 @@ public class Partie {
                     tempsImpact = deltaTemps + cSeconde;
                     gontrand.clignote(tempsImpact, deltaTemps);
                 }
+                System.out.println(gontrand.enCollisionAvec(anta)); //débug
             }
         }
 
@@ -169,9 +172,11 @@ public class Partie {
         }
 
         gontrand.draw(context, camera);
+        gontrand.debogageGontrand(context, camera);
 
         for (int i = 0; i< poissonsAntagonistes.size(); i++){
             poissonsAntagonistes.get(i).draw(context, camera);
+            poissonsAntagonistes.get(i).debogageAnta(context, camera);
         }
 
         if(niveau){
@@ -183,6 +188,8 @@ public class Partie {
 
             context.fillText(niveauText.getText(),JeuPoisson.WIDTH/2.0,JeuPoisson.HEIGHT/2.0);
         }
+
+        projectiles.draw(context, camera);
 
         if (pause){
             context.setFill(Color.rgb(0,0,0,0.5));// trouver sur le site Oracle Help Center: https://docs.oracle.com/javase/8/javafx/api/javafx/scene/paint/Color.html
