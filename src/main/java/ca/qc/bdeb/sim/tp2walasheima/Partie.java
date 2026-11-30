@@ -34,6 +34,9 @@ public class Partie {
     private boolean pause = false;
     private boolean lancer = false;
 
+    private boolean partieFini = false;
+    private double tempsAffichageFinpartie =0;
+
     //pour 1 a 5 poisson appararait au hasard
     Random r = new Random();
 
@@ -103,7 +106,9 @@ public class Partie {
     }
 
     public void update(double deltaTemps){
-        if(!pause) {
+        if(partieFini){
+            tempsAffichageFinpartie += deltaTemps;
+        } else if (!pause) {
             gontrand.update(deltaTemps, camera);
             camera.update(gontrand);
 
@@ -155,6 +160,9 @@ public class Partie {
                 if(gontrand.enCollisionAvec(anta) && !gontrand.enClignote()){
                     gontrand.viePerdue();
                     gontrand.clignotage();
+                    if(gontrand.getVieGRestant() == 0){//Vérifie vie restante
+                        partieFini = true;
+                    }
                 }
 
                 for (Projectiles p : projectiles){
@@ -165,23 +173,25 @@ public class Partie {
             }
 
         }
+        if (!partieFini){
 
-        if(Input.toucheAppuyer(KeyCode.P)){
-            if (pause){
-                dePause(); //reprend le jeu
-            } else {
-                enPause();
+            if(Input.toucheAppuyer(KeyCode.P)){
+                if (pause){
+                    dePause(); //reprend le jeu
+                } else {
+                    enPause();
+                }
             }
-        }
 
-        if (Input.toucheAppuyer(KeyCode.R)){
-            gontrand.reinitialiserVie();
-        }
+            if (Input.toucheAppuyer(KeyCode.R)){
+                gontrand.reinitialiserVie();
+            }
 
-        if(Input.toucheAppuyer(KeyCode.SPACE)){
-            lancer = true;
-        } else {
-            lancer = false;
+            if(Input.toucheAppuyer(KeyCode.SPACE)){
+                lancer = true;
+            } else {
+                lancer = false;
+            }
         }
     }
 
@@ -230,6 +240,23 @@ public class Partie {
 
             context.fillText(pauseText.getText(),JeuPoisson.WIDTH/2.0,JeuPoisson.HEIGHT/2.0);
         }
+
+        if(partieFini){
+            context.setFill(Color.rgb(255,0,0,0.3));
+            context.fillRect(0,0, JeuPoisson.WIDTH, JeuPoisson.HEIGHT);
+
+            context.setFill(Color.DARKRED);
+            context.setFont(new Font("Arial", 45));
+
+            Text partieFiniText = new Text("FIN DE PARTIE ");
+            context.setTextAlign(TextAlignment.CENTER);
+            context.fillText(partieFiniText.getText(),JeuPoisson.WIDTH/2.0,JeuPoisson.HEIGHT/2.0);
+
+        }
+    }
+
+    public boolean partieTerminerTemps(){
+        return partieFini && tempsAffichageFinpartie >= 3;
     }
 
     public void creeProjectile(PoissonGentil g){

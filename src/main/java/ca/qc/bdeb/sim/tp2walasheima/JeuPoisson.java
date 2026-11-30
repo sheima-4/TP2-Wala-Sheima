@@ -64,7 +64,7 @@ public class JeuPoisson extends Application {
         });
 
         stage.getIcons().add(new Image("gontrand.png"));
-        stage.setTitle("Gontrand le Flétant");
+        stage.setTitle("Gontrand le Flétan");
         stage.setScene(scene);
         stage.show();
     }
@@ -160,6 +160,12 @@ public class JeuPoisson extends Application {
                 partie.draw(context);
 
                 dernierTime = time;
+
+                if(partie.partieTerminerTemps()){
+                    stop();
+                    ecranAcceuil(stage);
+                }
+
             }
         };
         timer.start();
@@ -175,6 +181,7 @@ public class JeuPoisson extends Application {
         var canvas = new Canvas(WIDTH, HEIGHT);
 
         ecranAcceuil(stage);
+        stage.setResizable(false);
     }
 
     public void toucheAppuyee(Scene scene) {
