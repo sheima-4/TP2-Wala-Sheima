@@ -18,6 +18,7 @@ public class PoissonGentil extends ElementsJeu {
     private boolean transparentToucher = false;
     private double tempsImpact;
     private final int vieGontrand = 4;
+    private int vieGRestant = vieGontrand;
 
     public PoissonGentil(Point2D position) {
         super(position);
@@ -38,18 +39,35 @@ public class PoissonGentil extends ElementsJeu {
         return taille;
     }
 
-    public int getVieGontrand() {
-        return vieGontrand;
+    public int getVieGRestant() {
+        return vieGRestant;
     }
 
-    public void dessinBarrevie(GraphicsContext gc) {
+    public void viePerdue(){
+        if(vieGRestant >0){
+            vieGRestant--;
+        }
+    }
+
+    public void reinitialiserVie(){
+        vieGRestant = vieGontrand;
+    }
+
+    public void dessinBarrevie(GraphicsContext context) {
         double largeur = 150;
-        double hauteur = 50;
+        double hauteur = 30;
 
-        double largeurVie = largeur * vieGontrand;
+        double largeurVie = (largeur * vieGRestant) / vieGontrand;
 
-        gc.setFill(Color.WHITE);
-        //gc.fillRect();
+        double positionBarreX = 20;
+        double positionBarreY = 10;
+
+        context.setFill(Color.WHITE);
+        context.fillRect(positionBarreX,positionBarreY,largeurVie,hauteur);
+
+        //Coté du rectangle
+        context.setStroke(Color.WHITE);
+        context.strokeRect(positionBarreX,positionBarreY,largeur,hauteur);
     }
 
     public void draw(GraphicsContext context, Camera camera) {

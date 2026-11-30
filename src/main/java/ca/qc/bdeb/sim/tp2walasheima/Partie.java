@@ -153,6 +153,7 @@ public class Partie {
 
             for (Antagonistes anta : poissonsAntagonistes) {
                 if(gontrand.enCollisionAvec(anta) && !gontrand.enClignote()){
+                    gontrand.viePerdue();
                     gontrand.clignotage();
                 }
 
@@ -171,6 +172,10 @@ public class Partie {
             } else {
                 enPause();
             }
+        }
+
+        if (Input.toucheAppuyer(KeyCode.R)){
+            gontrand.reinitialiserVie();
         }
 
         if(Input.toucheAppuyer(KeyCode.SPACE)){
@@ -211,6 +216,7 @@ public class Partie {
             p.draw(context, camera);
         }
 
+        gontrand.dessinBarrevie(context);
 
         if (pause){
             context.setFill(Color.rgb(0,0,0,0.5));// trouver sur le site Oracle Help Center: https://docs.oracle.com/javase/8/javafx/api/javafx/scene/paint/Color.html
