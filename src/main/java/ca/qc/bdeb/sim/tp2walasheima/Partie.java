@@ -17,7 +17,10 @@ public class Partie {
 
     int numeroNiveau = 1;
     double nSeconde;
-    double temps=0; //temps qui va s'écouler
+    double cSeconde; //temps gontrand clignote
+    double temps=0; //temps qui va s'écouler pour un niveau
+    double tempsG = 0; //temps qui va s'écouler depuis un collision entre gontrand et antagoniste
+    double tempsImpact;
 
     private Camera camera =  new Camera();
 
@@ -93,6 +96,7 @@ public class Partie {
         gontrand = new PoissonGentil(new Point2D(100, 45));
 
         nSeconde = 0.75 + (1 / Math.sqrt(numeroNiveau));
+        cSeconde = 2;
 
         FondDecor();
     }
@@ -124,6 +128,9 @@ public class Partie {
                     }
                 }
             }
+
+
+
             //Supprime les antagonistes quand ils ne sont plus sur l'écran
             for (int i = 0; i < poissonsAntagonistes.size(); i++) {
                 Antagonistes anta = poissonsAntagonistes.get(i);
@@ -138,7 +145,10 @@ public class Partie {
             }
 
             for (Antagonistes anta : poissonsAntagonistes) {
-                gontrand.testCollision(anta);
+                if(gontrand.enCollisionAvec(anta)){
+                    tempsImpact = deltaTemps + cSeconde;
+                    gontrand.clignote(tempsImpact, deltaTemps);
+                }
             }
         }
 

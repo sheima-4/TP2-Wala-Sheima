@@ -113,12 +113,13 @@ public class PoissonGentil extends ElementsJeu{
         return distanceCarre < sommeRayons * sommeRayons;
     }
 
-    public void testCollision(Antagonistes anta){
+   /* public void testCollision(Antagonistes anta){
         if (this.enCollisionAvec(anta)){
             gontrandI = new ImageView("gontrand-outch.png");
             clignote();
         }
     }
+    */
 
     public void reinitialiserGontrand(){
         position = new Point2D(0,(JeuPoisson.HEIGHT-HEIGHT)/2);
@@ -128,21 +129,13 @@ public class PoissonGentil extends ElementsJeu{
         gontrandI = new ImageView("gontrand.png");
     }
 
-    public void clignote(){
-        AnimationTimer timer = new AnimationTimer() {
-            private long dernierTime = System.nanoTime();
-            @Override
-            public void handle(long time) {
-                double deltaTemps = (time - dernierTime) * 1e-9;
-                do{
-                    gontrandI = new ImageView("gontrand-outch.png");
-                    gontrandI.setOpacity(0.25);
-                    gontrandI.setOpacity(1);
-                }while ((deltaTemps < 2) && (deltaTemps%0.25 == 0));
-            }
-        };
+    public void clignote(double tempsImpact, double deltaTemps){
+        gontrandI = new ImageView("gontrand-outch.png");
+        do{
+            gontrandI.setOpacity(0.25);
+            gontrandI.setOpacity(1);
+        }while(deltaTemps<tempsImpact);
 
-        timer.start();
     }
 
 }
