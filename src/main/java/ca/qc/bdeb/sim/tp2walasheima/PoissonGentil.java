@@ -40,7 +40,7 @@ public class PoissonGentil extends ElementsJeu {
     public void draw(GraphicsContext context, Camera camera) {
         Point2D positionEcran = camera.coordoEcran(position);
 
-        context.setGlobalAlpha(gontrandI.getOpacity());// Pour la transparence, vu dans le site suivant: https://zetcode.com/gui/javafx/canvas/ bruh ca fait rien
+        context.setGlobalAlpha(gontrandI.getOpacity());// Pour la transparence, vu dans le site suivant: https://zetcode.com/gui/javafx/canvas/
         context.drawImage(gontrandI.getImage(), positionEcran.getX(), positionEcran.getY(), WIDTH, HEIGHT);
 
         context.setGlobalAlpha(1);
