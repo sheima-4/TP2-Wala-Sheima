@@ -157,7 +157,7 @@ public class PoissonGentil extends ElementsJeu {
             gontrandI = new ImageView("gontrand.png");
             gontrandI.setOpacity(1);
 
-        } else if (tempsImpact >= 0.2) {
+        } else if (tempsImpact >= 0.2) {//apres chauqe 0.2 gontrand devient transparent, apres chaque 0.2 il redient opaque (2/10)
             transparentToucher = !transparentToucher;
             tempsImpact = 0;
 
