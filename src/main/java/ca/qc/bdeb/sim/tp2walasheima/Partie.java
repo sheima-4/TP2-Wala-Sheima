@@ -20,7 +20,7 @@ public class Partie {
     double nSeconde;
     double cSeconde; //temps gontrand clignote
     double temps=0; //temps qui va s'écouler pour un niveau
-    double tempsImpact;
+
 
     private Camera camera =  new Camera();
 

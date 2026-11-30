@@ -7,6 +7,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
+import javafx.scene.paint.Color;
 
 import java.security.Key;
 
@@ -16,7 +17,7 @@ public class PoissonGentil extends ElementsJeu {
     private boolean clignote = false;
     private boolean transparentToucher = false;
     private double tempsImpact;
-
+    private final int vieGontrand = 4;
 
     public PoissonGentil(Point2D position) {
         super(position);
@@ -35,6 +36,20 @@ public class PoissonGentil extends ElementsJeu {
 
     public Point2D getTaille() {
         return taille;
+    }
+
+    public int getVieGontrand() {
+        return vieGontrand;
+    }
+
+    public void dessinBarrevie(GraphicsContext gc) {
+        double largeur = 150;
+        double hauteur = 50;
+
+        double largeurVie = largeur * vieGontrand;
+
+        gc.setFill(Color.WHITE);
+        //gc.fillRect();
     }
 
     public void draw(GraphicsContext context, Camera camera) {
