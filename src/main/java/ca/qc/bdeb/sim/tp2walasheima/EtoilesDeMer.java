@@ -3,7 +3,6 @@ package ca.qc.bdeb.sim.tp2walasheima;
 import javafx.geometry.*;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyCode;
 
 public class EtoilesDeMer extends Projectiles{
      private final ImageView etoileDeMerI = new ImageView("etoile.png");
@@ -33,8 +32,8 @@ public class EtoilesDeMer extends Projectiles{
      }
 
     public boolean enCollisionAvec(Antagonistes anta){
-        return getDroite() > anta.getGauche() &&
-                getGauche() < anta.getDroite()
+        return getDroite() > anta.getGauche()
+                && getGauche() < anta.getDroite()
                 && getHaut() < anta.getBas()
                 && getBas() > anta.getHaut();
     }

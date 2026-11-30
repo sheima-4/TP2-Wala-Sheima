@@ -136,7 +136,6 @@ public class Partie {
 
             for (Projectiles p : projectiles){
                 p.update(deltaTemps);
-                System.out.println(p.getDroite());
             }
 
             //Supprime les antagonistes quand ils ne sont plus sur l'écran
@@ -232,11 +231,20 @@ public class Partie {
         double positionCentreXg = g.getPosition().getX() + g.getRayonX();
         double positionCentreYg = g.getPosition().getY() + g.getRayonY();
 
-        //mettre position projectile au centre de gontrand
-        double positionXp = positionCentreXg - EtoilesDeMer.WIDTH/2;
-        double positionYp = positionCentreYg - EtoilesDeMer.HEIGHT;
+        //mettre position etoile de mer au centre de gontrand
+        double positionXe = positionCentreXg - EtoilesDeMer.WIDTH/2;
+        double positionYe = positionCentreYg - EtoilesDeMer.HEIGHT;
 
-        var projectile = new EtoilesDeMer(new Point2D(positionXp, positionYp));
+        var projectile = new EtoilesDeMer(new Point2D(positionXe, positionYe));
+
+        double positionXh = positionCentreXg - Hippocampes.WIDTH/2;
+        double positionYh = positionCentreYg - Hippocampes.HEIGHT/2;
+
+        Hippocampes hippocampes[] = new Hippocampes[3];
+        for(Hippocampes h : hippocampes){
+            var projectile2 = new Hippocampes(new Point2D(positionXh, positionYh));
+            projectiles.add(projectile2);
+        }
 
         projectiles.add(projectile);
     }
