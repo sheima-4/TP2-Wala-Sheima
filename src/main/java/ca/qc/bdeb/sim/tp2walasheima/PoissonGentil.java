@@ -167,11 +167,10 @@ public class PoissonGentil extends ElementsJeu {
                 gontrandI.setOpacity(1);
             }
         }
-/*
-        public void debogageGontrand (GraphicsContext context, Camera camera){
-            Point2D positionEcran = camera.coordoEcran(position);
-            context.strokeRect(positionEcran.getX(), positionEcran.getY(), WIDTH, HEIGHT);
-        }*/
 
+    }
+    public void debogageGontrand (GraphicsContext context, Camera camera){
+        Point2D positionEcran = camera.coordoEcran(position);
+        context.strokeRect(positionEcran.getX(), positionEcran.getY(), WIDTH, HEIGHT);
     }
 }
