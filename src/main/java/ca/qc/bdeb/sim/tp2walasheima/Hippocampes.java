@@ -17,15 +17,15 @@ public class Hippocampes extends Projectiles{
 
     //amplitude
     public double amplitude;
-    public Random rAmpli;
-    public Random rSigne;
+    public Random rAmpli = new Random();
+    public Random rSigne = new Random();
 
     //temps
     public double temps;
 
     //periode
     public double periode;
-    public Random rPeriode;
+    public Random rPeriode = new Random();
 
     public double yInitiale;
 
@@ -34,6 +34,8 @@ public class Hippocampes extends Projectiles{
         velocite = new Point2D(500,0);
         acceleration = new Point2D(0,0);
         taille = new Point2D(WIDTH, HEIGHT);
+        amplitude = signe()*rAmpli.nextDouble(30, 60);
+        periode = rPeriode.nextDouble(1.0, 3.0);
     }
 
     public Point2D getPosition(){
@@ -50,23 +52,14 @@ public class Hippocampes extends Projectiles{
     public void update(double deltaTemps) {
         temps += deltaTemps;
 
-        rPeriode = new Random();
-        periode = rPeriode.nextDouble(1.0, 3.0);
 
         yInitiale = position.getY();
 
-        oscillationVerticale = (setAmplitude()*Math.sin((2*Math.PI* temps)/periode)) + yInitiale;
+        oscillationVerticale = (amplitude*Math.sin((2*Math.PI* temps)/periode)) + yInitiale;
 
         velocite = new Point2D(500, oscillationVerticale);
 
         updatePhysique(deltaTemps);
-    }
-
-    public double setAmplitude(){
-        rAmpli = new Random();
-        amplitude = signe()*rAmpli.nextDouble(30, 60);
-
-        return amplitude;
     }
 
     @Override

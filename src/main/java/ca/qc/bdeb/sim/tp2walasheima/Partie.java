@@ -248,8 +248,8 @@ public class Partie {
 
         Hippocampes hippocampes[] = new Hippocampes[3];
         for(Hippocampes h : hippocampes){
-            var projectile2 = new Hippocampes(new Point2D(positionXh, positionYh));
-            projectiles.add(projectile2);
+            h = new Hippocampes(new Point2D(positionXh, positionYh));
+            projectiles.add(h);
         }
 
         projectiles.add(projectile);
