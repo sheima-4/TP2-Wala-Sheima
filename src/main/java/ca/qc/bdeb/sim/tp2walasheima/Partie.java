@@ -37,6 +37,7 @@ public class Partie {
     private boolean partieFini = false;
     private double tempsAffichageFinpartie =0;
 
+
     //pour 1 a 5 poisson appararait au hasard
     Random r = new Random();
 
