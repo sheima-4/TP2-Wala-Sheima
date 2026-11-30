@@ -14,7 +14,7 @@ import java.util.*;
 public class Partie {
     private PoissonGentil gontrand;
     ArrayList<Antagonistes> poissonsAntagonistes = new ArrayList<>();
-    private Projectiles projectiles;
+    ArrayList<Projectiles> projectiles = new ArrayList<>();
 
     int numeroNiveau = 1;
     double nSeconde;
@@ -32,6 +32,7 @@ public class Partie {
     private boolean niveau = true;
 
     private boolean pause = false;
+    private boolean lancer = false;
 
     //pour 1 a 5 poisson appararait au hasard
     Random r = new Random();
@@ -129,8 +130,12 @@ public class Partie {
                 }
             }
 
-
-            projectiles = new EtoilesDeMer(new Point2D(0,0), gontrand);
+            if(lancer){
+                creeProjectile(gontrand);
+                for (Projectiles p : projectiles){
+                    p.update(deltaTemps);
+                }
+            }
 
             //Supprime les antagonistes quand ils ne sont plus sur l'écran
             for (int i = 0; i < poissonsAntagonistes.size(); i++) {
@@ -149,7 +154,7 @@ public class Partie {
                 if(gontrand.enCollisionAvec(anta) && !gontrand.enClignote()){
                     gontrand.clignotage();
                 }
-                System.out.println(gontrand.enCollisionAvec(anta)); //débug
+                // System.out.println(gontrand.enCollisionAvec(anta)); //débug
             }
         }
 
@@ -159,6 +164,12 @@ public class Partie {
             } else {
                 enPause();
             }
+        }
+
+        if(Input.toucheAppuyer(KeyCode.SPACE)){
+            lancer = true;
+        } else {
+            lancer = false;
         }
     }
 
@@ -175,7 +186,7 @@ public class Partie {
 
         for (int i = 0; i< poissonsAntagonistes.size(); i++){
             poissonsAntagonistes.get(i).draw(context, camera);
-            poissonsAntagonistes.get(i).debogageAnta(context, camera);
+            //poissonsAntagonistes.get(i).debogageAnta(context, camera);
         }
 
         if(niveau){
@@ -188,7 +199,11 @@ public class Partie {
             context.fillText(niveauText.getText(),JeuPoisson.WIDTH/2.0,JeuPoisson.HEIGHT/2.0);
         }
 
-        projectiles.draw(context, camera);
+
+        for (Projectiles p : projectiles){
+            p.draw(context, camera);
+        }
+
 
         if (pause){
             context.setFill(Color.rgb(0,0,0,0.5));// trouver sur le site Oracle Help Center: https://docs.oracle.com/javase/8/javafx/api/javafx/scene/paint/Color.html
@@ -202,6 +217,22 @@ public class Partie {
 
             context.fillText(pauseText.getText(),JeuPoisson.WIDTH/2.0,JeuPoisson.HEIGHT/2.0);
         }
+    }
+
+    public Projectiles creeProjectile(PoissonGentil g){
+        //positions centre de gontrand
+        double positionCentreXg = g.getPosition().getX() + g.getRayonX();
+        double positionCentreYg = g.getPosition().getY() + g.getRayonY();
+
+        //mettre position projectile au centre de gontrand
+        double positionXp = positionCentreXg - EtoilesDeMer.WIDTH/2;
+        double positionYp = positionCentreYg - EtoilesDeMer.HEIGHT;
+
+        var projectile = new EtoilesDeMer(new Point2D(positionXp, positionYp));
+
+        projectiles.add(projectile);
+
+        return projectile;
     }
 
 }

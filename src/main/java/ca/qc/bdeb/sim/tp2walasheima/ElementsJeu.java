@@ -32,6 +32,7 @@ public abstract class ElementsJeu {
     public double getRayonX(){
         return taille.getX()/2.0;
     }
+
     public double getRayonY(){
         return taille.getY()/2.0;
     }

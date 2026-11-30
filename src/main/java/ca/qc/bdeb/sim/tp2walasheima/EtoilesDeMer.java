@@ -6,12 +6,18 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 
 public class EtoilesDeMer extends Projectiles{
-     private ImageView etoileDeMerI;
-     public EtoilesDeMer(Point2D position, PoissonGentil gontrand){
-         super(position, gontrand);
-         WIDTH = 30;
-         HEIGHT = 35;
-         etoileDeMerI = new ImageView("etoile.png");
+     private ImageView etoileDeMerI = new ImageView("etoile.png");
+     public static final double WIDTH = 30;
+     public static final double HEIGHT = 35;
+
+     public EtoilesDeMer(Point2D position){
+         super(position);
+         velocite = new Point2D(800, 0);
+         acceleration = new Point2D(0,0);
+     }
+
+     public Point2D getPosition(){
+         return position;
      }
 
      public void draw(GraphicsContext context, Camera camera){
@@ -19,4 +25,12 @@ public class EtoilesDeMer extends Projectiles{
 
         context.drawImage(etoileDeMerI.getImage(), positionEcran.getX(), positionEcran.getY(), WIDTH, HEIGHT);
      }
+
+     public void update(double deltaTemps){
+         boolean lancer = Input.isKeyPressed(KeyCode.SPACE);
+
+         if(lancer)
+             updatePhysique(deltaTemps);
+     }
+
 }

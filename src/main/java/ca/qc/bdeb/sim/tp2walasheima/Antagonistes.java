@@ -3,6 +3,8 @@ package ca.qc.bdeb.sim.tp2walasheima;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
 
 import java.util.Random;
 
@@ -69,7 +71,8 @@ public class Antagonistes extends ElementsJeu{
 
     public void debogageAnta(GraphicsContext context, Camera camera){
         Point2D positionEcran = camera.coordoEcran(position);
-        context.strokeRect(positionEcran.getX(), positionEcran.getY(), WIDTH, HEIGHT);
+        context.setStroke(Color.GOLD);
+        context.strokeRect(positionEcran.getX(), positionEcran.getY(), taille.getX(), taille.getY());
     }
 
 }
