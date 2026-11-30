@@ -136,6 +136,7 @@ public class Partie {
 
             for (Projectiles p : projectiles){
                 p.update(deltaTemps);
+                System.out.println(p.getDroite());
             }
 
             //Supprime les antagonistes quand ils ne sont plus sur l'écran
@@ -155,8 +156,14 @@ public class Partie {
                 if(gontrand.enCollisionAvec(anta) && !gontrand.enClignote()){
                     gontrand.clignotage();
                 }
+
+                for (Projectiles p : projectiles){
+                    if (p.enCollisionAvec(anta))
+                        poissonsAntagonistes.remove(anta);
+                }
                 // System.out.println(gontrand.enCollisionAvec(anta)); //débug
             }
+
         }
 
         if(Input.toucheAppuyer(KeyCode.P)){

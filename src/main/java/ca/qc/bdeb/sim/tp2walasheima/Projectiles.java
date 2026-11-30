@@ -5,13 +5,12 @@ import javafx.scene.canvas.GraphicsContext;
 
 //étoiles de mer, boite de sardine, trio hippocampes
 public abstract class Projectiles extends ElementsJeu{
-    protected Point2D taille = new Point2D(WIDTH, HEIGHT);
-
     public Projectiles(Point2D position){
         super(position);
     }
 
     public abstract void draw(GraphicsContext context, Camera camera);
     public abstract void update(double deltaTemps);
+    public abstract boolean enCollisionAvec(Antagonistes anta);
 
 }

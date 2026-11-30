@@ -10,10 +10,12 @@ public class EtoilesDeMer extends Projectiles{
      public static final double WIDTH = 30;
      public static final double HEIGHT = 35;
 
+
      public EtoilesDeMer(Point2D position){
          super(position);
          velocite = new Point2D(800, 0);
          acceleration = new Point2D(0, 0);
+         taille = new Point2D(WIDTH, HEIGHT);
      }
 
      public Point2D getPosition(){
@@ -29,5 +31,13 @@ public class EtoilesDeMer extends Projectiles{
      public void update(double deltaTemps){
          updatePhysique(deltaTemps);
      }
+
+    public boolean enCollisionAvec(Antagonistes anta){
+        return getDroite() > anta.getGauche() &&
+                getGauche() < anta.getDroite()
+                && getHaut() < anta.getBas()
+                && getBas() > anta.getHaut();
+    }
+
 
 }
