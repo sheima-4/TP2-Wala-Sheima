@@ -4,6 +4,7 @@ import javafx.geometry.*;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.ImageView;
 
+import java.awt.*;
 import java.util.ArrayList;
 
 class BoiteDeSardines extends Projectiles{
@@ -36,8 +37,6 @@ class BoiteDeSardines extends Projectiles{
 
     public void update(double deltaTemps, ArrayList<Antagonistes> antagonistes) {
         //pour que le projectile rebondi sur le haut ou le bas de l'écran
-        position = position.add(velocite.multiply(deltaTemps));
-
         if(position.getY() - rayonY < 0 || position.getY() + rayonY > JeuPoisson.HEIGHT){
             velocite = new Point2D(velocite.getX(), -velocite.getY());
         }
@@ -59,21 +58,22 @@ class BoiteDeSardines extends Projectiles{
     }
 
     //champElectrique sur sardine par un antagoniste
-    public Point2D champElectrique(ArrayList<Antagonistes> antagoniste, Point2D position){
+    public static Point2D champElectrique(ArrayList<Antagonistes> antagoniste, Point2D position){
         Point2D champTotal = Point2D.ZERO;
         for(Antagonistes anta : antagoniste) {
             //calcule champElectrique généré par un antagoniste
+            double champElectrique = 0;
             double distance = position.distance(anta.position);
             if (distance == 0) {
                 //SEULEMENT *9 pcq constante de coulomb en réalité est très grande (pcq les électrons sont très petits)
                 // donc ça beug
-                 champE += (anta.qAntagoniste*9)/(1);
+                champElectrique += (anta.qAntagoniste*9)/(1);
             } else {
-                champE += (anta.qAntagoniste*9)/(distance*distance);
+                champElectrique += (anta.qAntagoniste*9)/(distance*distance);
             }
 
-            Point2D direction = this.position.subtract(anta.position).normalize();
-            champTotal = champTotal.add(direction.multiply(champE));
+            Point2D direction = position.subtract(anta.position).normalize();
+            champTotal = champTotal.add(direction.multiply(champElectrique));
         }
 
         return champTotal;
@@ -85,5 +85,12 @@ class BoiteDeSardines extends Projectiles{
                 && getGauche() < anta.getDroite()
                 && getHaut() < anta.getBas()
                 && getBas() > anta.getHaut();
+    }
+
+    public void debogageSardineAcceleration(GraphicsContext context, Camera camera) {
+        Point2D positionCentre = position.add(rayonX,rayonY);
+        Point2D positionEcran = camera.coordoEcran(positionCentre);
+
+        UtilitairesDessins.dessinerVecteurForce(positionEcran, forceElectrique, context);
     }
 }

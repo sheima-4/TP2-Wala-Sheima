@@ -302,6 +302,9 @@ public class Partie {
             if(debug){
                 p.debogageProjectiles(context, camera);
             }
+            if(debugChampElectrique && p instanceof BoiteDeSardines sardines ){// vérifie si projectile est une boite de sardines
+                sardines.debogageSardineAcceleration(context,camera);
+            }
         }
 
         gontrand.dessinBarrevie(context);
@@ -360,25 +363,11 @@ public class Partie {
                     Point2D positionEcran = camera.coordoEcran(positionMonde);
 
                     if(positionEcran.getX()>= 0 && positionEcran.getX() < JeuPoisson.WIDTH){
-                        //Dessin des points
+                        //Calcul champ électrique
+                        Point2D force = BoiteDeSardines.champElectrique(poissonsAntagonistes, positionMonde);//huhhhh
 
-                        context.setFill(Color.BLACK);//clairement visible sur tous les fonds
-                        context.fillOval(positionEcran.getX(),positionEcran.getY(),5,5);
-
-                    /*
-
-                    Calc champ électrique
-
-
-                    dessin vecteur force
-
-
-                    Point2D force = votreMethodeDeChampElectrique(poissonsEnnemis, positionMonde);
-                    UtilitairesDessins.dessinerVecteurForce(
-                            positionEcran,
-                            force,
-                            contexteGraphique
-                    );*/
+                        //dessin vecteur force
+                        UtilitairesDessins.dessinerVecteurForce(positionEcran, force, context);
                     }
                 }
             }
