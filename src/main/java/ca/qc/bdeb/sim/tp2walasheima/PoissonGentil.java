@@ -1,15 +1,10 @@
 package ca.qc.bdeb.sim.tp2walasheima;
 
-import javafx.animation.AnimationTimer;
-import javafx.geometry.Point2D;
-import javafx.scene.Scene;
+import javafx.geometry.*;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyCode;
-import javafx.scene.paint.Color;
-
-import java.security.Key;
+import javafx.scene.image.*;
+import javafx.scene.input.*;
+import javafx.scene.paint.*;
 
 public class PoissonGentil extends ElementsJeu {
     private ImageView gontrandI;
@@ -33,10 +28,6 @@ public class PoissonGentil extends ElementsJeu {
 
     public Point2D getPosition() {
         return position;
-    }
-
-    public Point2D getTaille() {
-        return taille;
     }
 
     public int getVieGRestant() {
@@ -190,7 +181,7 @@ public class PoissonGentil extends ElementsJeu {
             gontrandI = new ImageView("gontrand.png");
             gontrandI.setOpacity(1);
 
-        } else if (tempsImpact >= 0.2) {//apres chauqe 0.2 gontrand devient transparent, apres chaque 0.2 il redient opaque (2/10)
+        } else if (tempsImpact >= 0.2) {//après chaque 0.2 gontrand devient transparent, apres chaque 0.2 il redevient opaque (2/10)
             transparentToucher = !transparentToucher;
             tempsImpact = 0;
 

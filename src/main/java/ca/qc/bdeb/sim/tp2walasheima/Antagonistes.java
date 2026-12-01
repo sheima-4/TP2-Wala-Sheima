@@ -1,12 +1,11 @@
 package ca.qc.bdeb.sim.tp2walasheima;
 
-import javafx.geometry.Point2D;
+import javafx.geometry.*;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.Image;
-import javafx.scene.paint.Color;
-import javafx.scene.paint.Paint;
+import javafx.scene.image.*;
+import javafx.scene.paint.*;
 
-import java.util.Random;
+import java.util.*;
 
 public class Antagonistes extends ElementsJeu{
 

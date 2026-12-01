@@ -49,10 +49,12 @@ public class JeuPoisson extends Application {
         rootAcceuil.setTop(vbox);
         rootAcceuil.setBottom(hbox);
 
-        // evenement ramene a ecraninfos
+        // évènement ramène à ecranInfos
         buttonInfos.setOnAction(e -> {
             ecranInfos(stage);
         });
+
+        //évènement ramène au Jeu
         buttonJouer.setOnAction(e -> {
             ecranJeu(stage);
         });
@@ -119,12 +121,13 @@ public class JeuPoisson extends Application {
         infos.getChildren().addAll(titreJeux, poissonEnnemi, textMembre1, textMembre2, explicatif, buttonRetour);
         rootInfos.setCenter(infos);
 
-        // evenement retour a ecran acceuil
+        // évènement retour à ecranAcceuil
         buttonRetour.setOnAction(e -> {
             ecranAcceuil(stage);
         });
 
-        scene.setOnKeyPressed(e -> { //evenement touche ESCAPE retour ecran acceuil
+        // évènement touche esc retour ecranAcceuil
+        scene.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.ESCAPE)
                 ecranAcceuil(stage);
         });
@@ -140,10 +143,12 @@ public class JeuPoisson extends Application {
 
         rootJeu.setCenter(canvas);
 
+        // évènement retour ecranAcceuil ou intéractions avec les éléments du jeu
         scene.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.ESCAPE) { ecranAcceuil(stage); }
             else{ toucheAppuyee(scene); }
         });
+
         var context = canvas.getGraphicsContext2D();
 
         Partie partie = new Partie();

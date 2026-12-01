@@ -54,8 +54,4 @@ public abstract class ElementsJeu {
         return position.getX() + taille.getX();
     }
 
-    public Point2D getCentre(){
-        return position.add(taille.multiply(1/2.0));
-    }
-
 }

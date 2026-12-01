@@ -17,7 +17,6 @@ public class Baril extends ElementsJeu{
 
     private double positionY;
     private double positionX;
-    private double temps;
     private final double periode = 3;
 
     private boolean barilOuvert = false;
