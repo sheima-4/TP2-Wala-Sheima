@@ -174,7 +174,8 @@ public class Partie {
                 }
 
                 if(p.projectileSortEcran(camera)) {
-                    projectiles.remove(p);
+                    projectiles.remove(i);
+                    i--;
                 }
             }
 

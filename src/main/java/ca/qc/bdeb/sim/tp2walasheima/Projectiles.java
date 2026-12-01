@@ -26,6 +26,7 @@ public abstract class Projectiles extends ElementsJeu{
     }
 
     public boolean projectileSortEcran(Camera camera){
-        return getDroite() < camera.getPositionCamera().getX();
+        return getDroite() < camera.getPositionCamera().getX()
+                || getGauche() > camera.getPositionCamera().getX() + JeuPoisson.WIDTH;
     }
 }
