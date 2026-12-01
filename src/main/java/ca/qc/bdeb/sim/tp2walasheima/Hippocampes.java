@@ -52,7 +52,6 @@ public class Hippocampes extends Projectiles{
     public void update(double deltaTemps) {
         temps += deltaTemps;
 
-
         yInitiale = position.getY();
 
         oscillationVerticale = (amplitude*Math.sin((2*Math.PI* temps)/periode)) + yInitiale;

@@ -15,6 +15,7 @@ public class Partie {
     private PoissonGentil gontrand;
     ArrayList<Antagonistes> poissonsAntagonistes = new ArrayList<>();
     ArrayList<Projectiles> projectiles = new ArrayList<>();
+    ArrayList <Baril> baril = new ArrayList<>();
 
     int numeroNiveau = 1;
     double nSeconde;
@@ -27,7 +28,7 @@ public class Partie {
     private ArrayList<Decor> decors = new ArrayList<>();
     private Color fondCouleur;
 
-    private static final double largeurNiveau = JeuPoisson.WIDTH * 8;
+    public static final double largeurNiveau = JeuPoisson.WIDTH * 8;
     private double tempsNiveau =0;
     private boolean niveau = true;
 
@@ -293,6 +294,14 @@ public class Partie {
         }
 
         projectiles.add(projectile);
+    }
+
+    public void creeBaril(){
+        while (baril.size() < numeroNiveau){
+            Baril b = new Baril(new Point2D(0,0));
+            b.position = b.setPosition(tempsNiveau);
+            baril.add(b);
+        }
     }
 
 }

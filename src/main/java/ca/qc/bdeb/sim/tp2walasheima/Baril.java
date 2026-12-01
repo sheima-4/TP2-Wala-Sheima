@@ -1,20 +1,42 @@
 package ca.qc.bdeb.sim.tp2walasheima;
 
-import javafx.geometry.Point2D;
+import javafx.geometry.*;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.ImageView;
+import javafx.scene.image.*;
+
+import java.util.*;
 
 //quand poisson tape baril il change de projectile
 public class Baril extends ElementsJeu{
-    private ImageView baril;
+    private ImageView barilI = new ImageView("baril.png");
+    private final double WIDTH = 70;
+    private final double HEIGHT = 83;
+
+    private Random rPositionX = new Random();
+
+    private double positionY;
+    private double positionX;
+    private double temps;
+    private final double periode = 3;
 
     public Baril(Point2D position){
         super(position);
-        baril = new ImageView("baril.png");
     }
 
     @Override
     public void draw(GraphicsContext context, Camera camera) {
+        context.drawImage(barilI.getImage(), position.getX(), position.getY(), WIDTH, HEIGHT);
+    }
 
+    public Point2D setPosition(double tempsNiveau){
+        temps += tempsNiveau;
+
+        positionX = Partie.largeurNiveau * rPositionX.nextDouble(0.2, 0.8);
+        positionY = ((JeuPoisson.HEIGHT - HEIGHT)/2)*Math.sin((2*Math.PI*temps)/periode)+
+                ((JeuPoisson.HEIGHT - HEIGHT)/2);
+
+        position = new Point2D(positionX ,positionY);
+
+        return position;
     }
 }
