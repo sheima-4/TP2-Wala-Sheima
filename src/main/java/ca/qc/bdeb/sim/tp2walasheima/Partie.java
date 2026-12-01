@@ -41,8 +41,10 @@ public class Partie {
 
 
     private boolean debug =  false;
+    private boolean debugChampElectrique =  false;
 
     public Point2D forceElectrique = new Point2D(0, 0);
+
 
     //pour 1 a 5 poisson appararait au hasard
     Random r = new Random();
@@ -247,6 +249,9 @@ public class Partie {
             if (Input.toucheAppuyer(KeyCode.E)){
                 choisiProjectile = 3;
             }
+            if (Input.toucheAppuyer(KeyCode.F)){
+                debugChampElectrique = !debugChampElectrique;
+            }
         }
     }
 
@@ -339,9 +344,39 @@ public class Partie {
             Text partieFiniText = new Text("FIN DE PARTIE ");
             context.setTextAlign(TextAlignment.CENTER);
             context.fillText(partieFiniText.getText(),JeuPoisson.WIDTH/2.0,JeuPoisson.HEIGHT/2.0);
-
         }
 
+        if (debugChampElectrique){
+            for(double x = 0; x< largeurNiveau; x+= 50){
+                for(double y = 0; y< JeuPoisson.HEIGHT; y+= 50){
+
+                    Point2D positionMonde = new Point2D(x, y);
+                    Point2D positionEcran = camera.coordoEcran(positionMonde);
+
+                    if(positionEcran.getX()>= 0 && positionEcran.getX() < JeuPoisson.WIDTH){
+                        //Dessin des points
+
+                        context.setFill(Color.BLACK);//clairement visible sur tous les fonds
+                        context.fillOval(positionEcran.getX(),positionEcran.getY(),5,5);
+
+                    /*
+
+                    Calc champ électrique
+
+
+                    dessin vecteur force
+
+
+                    Point2D force = votreMethodeDeChampElectrique(poissonsEnnemis, positionMonde);
+                    UtilitairesDessins.dessinerVecteurForce(
+                            positionEcran,
+                            force,
+                            contexteGraphique
+                    );*/
+                    }
+                }
+            }
+        }
     }
 
     public boolean partieTerminerTemps(){
@@ -389,5 +424,4 @@ public class Partie {
         baril = new Baril(new Point2D(positionBarilX,0));
 
     }
-
 }
