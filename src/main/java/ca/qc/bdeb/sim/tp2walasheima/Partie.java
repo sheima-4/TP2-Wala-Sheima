@@ -62,6 +62,8 @@ public class Partie {
         camera.reinitialiserCam();
 
         poissonsAntagonistes.clear();
+        projectiles.clear();
+
         nSeconde = 0.75 + (1 / Math.sqrt(numeroNiveau));
 
         temps=0;
@@ -191,13 +193,17 @@ public class Partie {
             }
 
             if(Input.toucheAppuyer(KeyCode.D)){
-                debug = true;
+                debug = !debug;
             }
 
             if(Input.toucheAppuyer(KeyCode.SPACE)){
                 lancer = true;
             } else {
                 lancer = false;
+            }
+
+            if (Input.toucheAppuyer(KeyCode.T)){
+                prochainNiveau();
             }
         }
     }
@@ -242,6 +248,27 @@ public class Partie {
 
         gontrand.dessinBarrevie(context);
 
+        if(debug){
+            double positionLigneDebug = JeuPoisson.WIDTH/5.0;
+
+            context.setStroke(Color.RED);
+            context.strokeLine(positionLigneDebug,0,positionLigneDebug,JeuPoisson.HEIGHT);
+
+            int infoNbAnta = poissonsAntagonistes.size();
+            int infoNbProjectiles = projectiles.size();
+
+            double pourcentagePositionGNiveau = (gontrand.getPosition().getX()/largeurNiveau)*100;
+
+            context.setFill(Color.WHITE);
+            context.setFont(new Font("Arial", 20));
+            context.setTextAlign(TextAlignment.LEFT);
+
+            context.fillText("NB Antagonistes: " + infoNbAnta,20,60);
+            context.fillText("NB Projectiles: " + infoNbProjectiles,20,80);
+            context.fillText("Position Gontrand: " + pourcentagePositionGNiveau + " %",20,100);
+
+        }
+
         if (pause){
             context.setFill(Color.rgb(0,0,0,0.5));// trouver sur le site Oracle Help Center: https://docs.oracle.com/javase/8/javafx/api/javafx/scene/paint/Color.html
             context.fillRect(0,0, JeuPoisson.WIDTH, JeuPoisson.HEIGHT);
@@ -267,6 +294,7 @@ public class Partie {
             context.fillText(partieFiniText.getText(),JeuPoisson.WIDTH/2.0,JeuPoisson.HEIGHT/2.0);
 
         }
+
     }
 
     public boolean partieTerminerTemps(){
