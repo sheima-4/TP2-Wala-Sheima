@@ -13,15 +13,14 @@ import java.util.*;
 
 public class Partie {
     private PoissonGentil gontrand;
+    private Baril baril;
     ArrayList<Antagonistes> poissonsAntagonistes = new ArrayList<>();
     ArrayList<Projectiles> projectiles = new ArrayList<>();
-    ArrayList <Baril> baril = new ArrayList<>();
 
     int numeroNiveau = 1;
     double nSeconde;
     double cSeconde; //temps gontrand clignote
     double temps=0; //temps qui va s'écouler pour un niveau
-
 
     private Camera camera =  new Camera();
 
@@ -70,6 +69,8 @@ public class Partie {
         FondDecor();
         tempsNiveau = 0;
         niveau =  true;
+
+        creeBaril();
     }
 
     public void FondDecor(){
@@ -108,6 +109,7 @@ public class Partie {
         cSeconde = 2;
 
         FondDecor();
+        creeBaril();
     }
 
     public void update(double deltaTemps){
@@ -130,14 +132,13 @@ public class Partie {
                     AntagonistesHasard();
                     temps = 0;
                 }
-
+                tempsNiveau += deltaTemps;
                 if (niveau) {
-                    tempsNiveau += deltaTemps;
-
                     if (tempsNiveau >= 4) {
                         niveau = false;
                     }
                 }
+                baril.update(tempsNiveau);
             }
 
             if(lancer){
@@ -217,6 +218,7 @@ public class Partie {
         }
 
         gontrand.draw(context, camera);
+        baril.draw(context, camera);
 
         if(debug){
             gontrand.debogageGontrand(context, camera);
@@ -325,11 +327,9 @@ public class Partie {
     }
 
     public void creeBaril(){
-        while (baril.size() < numeroNiveau){
-            Baril b = new Baril(new Point2D(0,0));
-            b.position = b.setPosition(tempsNiveau);
-            baril.add(b);
-        }
+        double positionBarilX = largeurNiveau * r.nextDouble(0.2,0.8);
+        baril = new Baril(new Point2D(positionBarilX,0));
+
     }
 
 }

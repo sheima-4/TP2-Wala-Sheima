@@ -21,22 +21,22 @@ public class Baril extends ElementsJeu{
 
     public Baril(Point2D position){
         super(position);
+        taille = new Point2D(WIDTH,HEIGHT);
+        positionX = position.getX();
     }
 
     @Override
     public void draw(GraphicsContext context, Camera camera) {
-        context.drawImage(barilI.getImage(), position.getX(), position.getY(), WIDTH, HEIGHT);
+        Point2D positionEcran = camera.coordoEcran(position);
+        context.drawImage(barilI.getImage(),positionEcran.getX(), positionEcran.getY(), WIDTH, HEIGHT);
     }
 
-    public Point2D setPosition(double tempsNiveau){
-        temps += tempsNiveau;
+    public void update(double tempsNiveau){
 
-        positionX = Partie.largeurNiveau * rPositionX.nextDouble(0.2, 0.8);
-        positionY = ((JeuPoisson.HEIGHT - HEIGHT)/2)*Math.sin((2*Math.PI*temps)/periode)+
+        positionY = ((JeuPoisson.HEIGHT - HEIGHT)/2)*Math.sin((2*Math.PI*tempsNiveau)/periode)+
                 ((JeuPoisson.HEIGHT - HEIGHT)/2);
 
         position = new Point2D(positionX ,positionY);
 
-        return position;
     }
 }
