@@ -228,6 +228,9 @@ public class Partie {
             if (Input.toucheAppuyer(KeyCode.W)){
                 choisiProjectile = 2;
             }
+            if (Input.toucheAppuyer(KeyCode.E)){
+                choisiProjectile = 3;
+            }
         }
     }
 
@@ -337,17 +340,15 @@ public class Partie {
         if(choisiProjectile == 1){
             //mettre position etoile de mer au centre de gontrand
             double positionXe = positionCentreXg - EtoilesDeMer.WIDTH/2;
-            double positionYe = positionCentreYg - EtoilesDeMer.HEIGHT;
+            double positionYe = positionCentreYg - EtoilesDeMer.HEIGHT/2;
 
             var projectile = new EtoilesDeMer(new Point2D(positionXe, positionYe));
 
             projectiles.add(projectile);
         }
-        /*projectiles.add(projectile);
-//mettre position hippocampes au centre de gontrand
-        double positionXh = positionCentreXg - Hippocampes.WIDTH/2;
-        double positionYh = positionCentreYg - Hippocampes.HEIGHT/2;*/
+
         if(choisiProjectile == 2){
+            //mettre position hippocampes au centre de gontrand
             double positionXh = positionCentreXg - Hippocampes.WIDTH/2;
             double positionYh = positionCentreYg - Hippocampes.HEIGHT/2;
 
@@ -356,19 +357,19 @@ public class Partie {
                 h = new Hippocampes(new Point2D(positionXh, positionYh));
                 projectiles.add(h);
             }
+        } else if (choisiProjectile == 3) {
+            //mettre position sardines au contre de gontrand
+            double positionXs = positionCentreXg - BoiteDeSardines.WIDTH/2;
+            double positionYs = positionCentreYg - BoiteDeSardines.HEIGHT/2;
+
+            Point2D positionSardines = new Point2D(positionXs, positionYs);
+            BoiteDeSardines sardines = new BoiteDeSardines(positionSardines);
+
+            Point2D champ = sardines.champElectrique(poissonsAntagonistes, positionSardines);
+            forceElectrique = champ.multiply(BoiteDeSardines.qSardines);
+
+            projectiles.add(sardines);
         }
-
-        //mettre position sardines au contre de gontrand
-        double positionXs = positionCentreXg - BoiteDeSardines.WIDTH/2;
-        double positionYs = positionCentreYg - BoiteDeSardines.HEIGHT/2;
-
-        Point2D positionSardines = new Point2D(positionXs, positionYs);
-        BoiteDeSardines sardines = new BoiteDeSardines(positionSardines);
-
-        Point2D champ = sardines.champElectrique(poissonsAntagonistes, positionSardines);
-        forceElectrique = champ.multiply(BoiteDeSardines.qSardines);
-
-        projectiles.add(sardines);
     }
 
     public void creeBaril(){
