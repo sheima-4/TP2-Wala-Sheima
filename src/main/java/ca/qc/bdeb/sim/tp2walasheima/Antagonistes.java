@@ -16,6 +16,8 @@ public class Antagonistes extends ElementsJeu{
     Image image;
     Random r = new Random();
 
+    public double qAntagoniste = -900;
+
     public Antagonistes(Point2D position, double numeroNiveau) {
 
         //position aléatoire en y entre 1/5 et 4/5 inclus et commence par la droite

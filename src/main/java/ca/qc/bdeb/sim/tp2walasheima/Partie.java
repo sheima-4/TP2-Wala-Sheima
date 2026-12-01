@@ -175,7 +175,6 @@ public class Partie {
                     if (p.enCollisionAvec(anta))
                         poissonsAntagonistes.remove(anta);
                 }
-                // System.out.println(gontrand.enCollisionAvec(anta)); //débug
             }
 
         }
@@ -314,6 +313,9 @@ public class Partie {
 
         var projectile = new EtoilesDeMer(new Point2D(positionXe, positionYe));
 
+        projectiles.add(projectile);
+
+        //mettre position hippocampes au centre de gontrand
         double positionXh = positionCentreXg - Hippocampes.WIDTH/2;
         double positionYh = positionCentreYg - Hippocampes.HEIGHT/2;
 
@@ -323,7 +325,16 @@ public class Partie {
             projectiles.add(h);
         }
 
-        projectiles.add(projectile);
+        //mettre position sardines au contre de gontrand
+        double positionXs = positionCentreXg - BoiteDeSardines.WIDTH/2;
+        double positionYs = positionCentreYg - BoiteDeSardines.HEIGHT/2;
+
+        Point2D positionSardines = new Point2D(positionXs, positionYs);
+        BoiteDeSardines sardines = new BoiteDeSardines(positionSardines);
+
+        sardines.champElectrique(poissonsAntagonistes, positionSardines);
+
+        projectiles.add(sardines);
     }
 
     public void creeBaril(){
