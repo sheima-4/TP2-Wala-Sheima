@@ -50,7 +50,7 @@ class BoiteDeSardines extends Projectiles{
                 Math.clamp(velocite.getY(), -400, 400));
 
 
-        acceleration =
+        //acceleration = ;
 
         updatePhysique(deltaTemps);
     }
