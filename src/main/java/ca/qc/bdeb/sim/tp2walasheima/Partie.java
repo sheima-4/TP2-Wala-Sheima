@@ -107,6 +107,14 @@ public class Partie {
         }
     }
 
+    public void changerProjectile(){//pour baril
+        int nouveauProjectile = r.nextInt(1,4);
+        while(nouveauProjectile == choisiProjectile){// Gontrand ne va pas avoir le projectile qu'il a déjà
+            nouveauProjectile = r.nextInt(1,4);
+        }
+        choisiProjectile = nouveauProjectile;
+    }
+
     Partie(){
         gontrand = new PoissonGentil(new Point2D(100, 45));
 
@@ -145,6 +153,10 @@ public class Partie {
                     }
                 }
                 baril.update(tempsNiveau);
+                if(baril.enCollisionAvec(gontrand) && !baril.ouvert()){
+                    baril.barilO();
+                    changerProjectile();
+                }
             }
 
             if(lancer){

@@ -36,6 +36,7 @@ public class Hippocampes extends Projectiles{
         taille = new Point2D(WIDTH, HEIGHT);
         amplitude = signe()*rAmpli.nextDouble(30, 60);
         periode = rPeriode.nextDouble(1.0, 3.0);
+        yInitiale = position.getY();
     }
 
     public Point2D getPosition(){
@@ -52,13 +53,11 @@ public class Hippocampes extends Projectiles{
     public void update(double deltaTemps) {
         temps += deltaTemps;
 
-        yInitiale = position.getY();
-
         oscillationVerticale = (amplitude*Math.sin((2*Math.PI* temps)/periode)) + yInitiale;
 
-        velocite = new Point2D(500, oscillationVerticale);
-
         updatePhysique(deltaTemps);
+
+        position = new Point2D(position.getX(), oscillationVerticale);
     }
 
     @Override

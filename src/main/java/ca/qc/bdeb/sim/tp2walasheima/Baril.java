@@ -20,6 +20,24 @@ public class Baril extends ElementsJeu{
     private double temps;
     private final double periode = 3;
 
+    private boolean barilOuvert = false;
+
+    public boolean ouvert(){
+        return barilOuvert;
+    }
+
+    public void barilO(){
+        barilOuvert = true;
+        barilI =  new ImageView("baril-ouvert.png");
+    }
+
+    public boolean enCollisionAvec(PoissonGentil gontrand){
+        return getDroite() > gontrand.getGauche()
+                && getGauche() < gontrand.getDroite()
+                && getHaut() < gontrand.getBas()
+                && getBas() > gontrand.getHaut();
+    }
+
     public Baril(Point2D position){
         super(position);
         taille = new Point2D(WIDTH,HEIGHT);
