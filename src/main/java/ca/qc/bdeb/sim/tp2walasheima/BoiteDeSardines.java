@@ -15,14 +15,17 @@ class BoiteDeSardines extends Projectiles{
     private double rayonY = HEIGHT/2;
 
     public final static double qSardines = 900;
-    public double champE = 0;
-    Point2D champ = new Point2D(0, 0);
+    public double champE;
+    Point2D champ;
+    public Point2D forceElectrique = new Point2D(0,0);
 
     public BoiteDeSardines(Point2D position){
         super(position);
         taille = new Point2D(WIDTH, HEIGHT);
         velocite = new Point2D(0 ,0 );
         acceleration = new Point2D(0, 0);
+        champE = 0;
+        champ = new Point2D(0, 0);
     }
 
     public void draw(GraphicsContext context, Camera camera){
@@ -31,9 +34,7 @@ class BoiteDeSardines extends Projectiles{
         context.drawImage(boiteDeSardineI.getImage(), positionEcran.getX(), positionEcran.getY(), WIDTH, HEIGHT);
     }
 
-    @Override
-    public void update(double deltaTemps) {
-
+    public void update(double deltaTemps, ArrayList<Antagonistes> antagonistes) {
         //pour que le projectile rebondi sur le haut ou le bas de l'écran
         position = position.add(velocite.multiply(deltaTemps));
 
@@ -49,28 +50,39 @@ class BoiteDeSardines extends Projectiles{
         velocite = new Point2D(Math.clamp(velocite.getX(), -400, 400),
                 Math.clamp(velocite.getY(), -400, 400));
 
+        Point2D champ = champElectrique(antagonistes, position);
 
-        //acceleration = ;
+        forceElectrique = champ.multiply(qSardines);
+        acceleration = new Point2D(forceElectrique.getX(), forceElectrique.getY());
 
         updatePhysique(deltaTemps);
     }
 
     //champElectrique sur sardine par un antagoniste
     public Point2D champElectrique(ArrayList<Antagonistes> antagoniste, Point2D position){
+        Point2D champTotal = Point2D.ZERO;
         for(Antagonistes anta : antagoniste) {
             //calcule champElectrique généré par un antagoniste
             double distance = position.distance(anta.position);
-            champE += (anta.qAntagoniste*(9*Math.pow(10, -9)))/distance;
+            if (distance == 0) {
+                 champE += (anta.qAntagoniste*9)/(1);
+            } else {
+                champE += (anta.qAntagoniste*9)/(distance*distance);
+            }
 
-            //vecteur unitaire qui donne la direction
+            Point2D direction = this.position.subtract(anta.position).normalize();
+            champTotal = champTotal.add(direction.multiply(champE));
+
+            /*//vecteur unitaire qui donne la direction
             double module = ((this.position).subtract(anta.position)).magnitude();
             Point2D direction = ((this.position).subtract(anta.position)).multiply(Math.pow(module, -1));
             direction = direction.normalize();
 
             champ = champ.add(direction.multiply(champE));
+             */
         }
 
-        return champ;
+        return champTotal;
     }
 
     @Override

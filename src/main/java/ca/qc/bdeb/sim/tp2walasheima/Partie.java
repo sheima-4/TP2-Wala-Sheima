@@ -164,7 +164,11 @@ public class Partie {
             }
 
             for (Projectiles p : projectiles){
-                p.update(deltaTemps);
+                if ( p instanceof BoiteDeSardines sardine){ //pour vérifier le type du Projectile. https://www.geeksforgeeks.org/java/instanceof-keyword-in-java/
+                    sardine.update(deltaTemps, poissonsAntagonistes);
+                } else{
+                    p.update(deltaTemps);
+                }
             }
 
             //Supprime les antagonistes quand ils ne sont plus sur l'écran
@@ -354,12 +358,11 @@ public class Partie {
             double positionXe = positionCentreXg - EtoilesDeMer.WIDTH/2;
             double positionYe = positionCentreYg - EtoilesDeMer.HEIGHT/2;
 
-            var projectile = new EtoilesDeMer(new Point2D(positionXe, positionYe));
+            var etoileDeMer = new EtoilesDeMer(new Point2D(positionXe, positionYe));
 
-            projectiles.add(projectile);
-        }
+            projectiles.add(etoileDeMer);
 
-        if(choisiProjectile == 2){
+        } else if(choisiProjectile == 2){
             //mettre position hippocampes au centre de gontrand
             double positionXh = positionCentreXg - Hippocampes.WIDTH/2;
             double positionYh = positionCentreYg - Hippocampes.HEIGHT/2;
@@ -376,9 +379,6 @@ public class Partie {
 
             Point2D positionSardines = new Point2D(positionXs, positionYs);
             BoiteDeSardines sardines = new BoiteDeSardines(positionSardines);
-
-            Point2D champ = sardines.champElectrique(poissonsAntagonistes, positionSardines);
-            forceElectrique = champ.multiply(BoiteDeSardines.qSardines);
 
             projectiles.add(sardines);
         }

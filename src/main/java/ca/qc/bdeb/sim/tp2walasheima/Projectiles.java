@@ -11,7 +11,11 @@ public abstract class Projectiles extends ElementsJeu{
     }
 
     public abstract void draw(GraphicsContext context, Camera camera);
-    public abstract void update(double deltaTemps);
+
+    public void update(double deltaTemps){
+        super.updatePhysique(deltaTemps);
+    }
+
     public abstract boolean enCollisionAvec(Antagonistes anta);
 
     public void debogageProjectiles(GraphicsContext context, Camera camera){
