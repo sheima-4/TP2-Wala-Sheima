@@ -37,6 +37,9 @@ public class Partie {
     private boolean partieFini = false;
     private double tempsAffichageFinpartie =0;
 
+    private int choisiProjectile = 1;//va commencer avec étoile de mer
+
+
     private boolean debug =  false;
 
     public Point2D forceElectrique = new Point2D(0, 0);
@@ -117,6 +120,7 @@ public class Partie {
     public void update(double deltaTemps){
         if(partieFini){
             tempsAffichageFinpartie += deltaTemps;
+
         } else if (!pause) {
             gontrand.update(deltaTemps, camera);
             camera.update(gontrand);
@@ -164,22 +168,32 @@ public class Partie {
 
             }
 
-            for (Antagonistes anta : poissonsAntagonistes) {
+            for (int i = 0; i < poissonsAntagonistes.size(); i++) {
+                Antagonistes anta = poissonsAntagonistes.get(i);
+
                 if(gontrand.enCollisionAvec(anta) && !gontrand.enClignote()){
                     gontrand.viePerdue();
                     gontrand.clignotage();
-                    if(gontrand.getVieGRestant() == 0){//Vérifie vie restante
+
+                    if (gontrand.getVieGRestant() == 0){
                         partieFini = true;
                     }
                 }
 
+                boolean collisionProjectile = false;
+
                 for (Projectiles p : projectiles){
-                    if (p.enCollisionAvec(anta))
-                        poissonsAntagonistes.remove(anta);
+                    if (p.enCollisionAvec(anta)){
+                        collisionProjectile = true;
+                    }
+                }
+                if(collisionProjectile){
+                    poissonsAntagonistes.remove(i);
+                    i--;//nouvelle élément
                 }
             }
-
         }
+
         if (!partieFini){
 
             if(Input.toucheAppuyer(KeyCode.P)){
@@ -207,6 +221,13 @@ public class Partie {
             if (Input.toucheAppuyer(KeyCode.T)){
                 prochainNiveau();
             }
+
+            if (Input.toucheAppuyer(KeyCode.Q)){
+                choisiProjectile = 1;
+            }
+            if (Input.toucheAppuyer(KeyCode.W)){
+                choisiProjectile = 2;
+            }
         }
     }
 
@@ -223,6 +244,7 @@ public class Partie {
 
         if(debug){
             gontrand.debogageGontrand(context, camera);
+            baril.debogageBaril(context, camera);
         }
 
         for (int i = 0; i< poissonsAntagonistes.size(); i++){
@@ -247,6 +269,9 @@ public class Partie {
 
         for (Projectiles p : projectiles){
             p.draw(context, camera);
+            if(debug){
+                p.debogageProjectiles(context, camera);
+            }
         }
 
         gontrand.dessinBarrevie(context);
@@ -309,22 +334,28 @@ public class Partie {
         double positionCentreXg = g.getPosition().getX() + g.getRayonX();
         double positionCentreYg = g.getPosition().getY() + g.getRayonY();
 
-        //mettre position etoile de mer au centre de gontrand
-        double positionXe = positionCentreXg - EtoilesDeMer.WIDTH/2;
-        double positionYe = positionCentreYg - EtoilesDeMer.HEIGHT;
+        if(choisiProjectile == 1){
+            //mettre position etoile de mer au centre de gontrand
+            double positionXe = positionCentreXg - EtoilesDeMer.WIDTH/2;
+            double positionYe = positionCentreYg - EtoilesDeMer.HEIGHT;
 
-        var projectile = new EtoilesDeMer(new Point2D(positionXe, positionYe));
+            var projectile = new EtoilesDeMer(new Point2D(positionXe, positionYe));
 
-        projectiles.add(projectile);
-
-        //mettre position hippocampes au centre de gontrand
+            projectiles.add(projectile);
+        }
+        /*projectiles.add(projectile);
+//mettre position hippocampes au centre de gontrand
         double positionXh = positionCentreXg - Hippocampes.WIDTH/2;
-        double positionYh = positionCentreYg - Hippocampes.HEIGHT/2;
+        double positionYh = positionCentreYg - Hippocampes.HEIGHT/2;*/
+        if(choisiProjectile == 2){
+            double positionXh = positionCentreXg - Hippocampes.WIDTH/2;
+            double positionYh = positionCentreYg - Hippocampes.HEIGHT/2;
 
-        Hippocampes hippocampes[] = new Hippocampes[3];
-        for(Hippocampes h : hippocampes){
-            h = new Hippocampes(new Point2D(positionXh, positionYh));
-            projectiles.add(h);
+            Hippocampes hippocampes[] = new Hippocampes[3];
+            for(Hippocampes h : hippocampes){
+                h = new Hippocampes(new Point2D(positionXh, positionYh));
+                projectiles.add(h);
+            }
         }
 
         //mettre position sardines au contre de gontrand

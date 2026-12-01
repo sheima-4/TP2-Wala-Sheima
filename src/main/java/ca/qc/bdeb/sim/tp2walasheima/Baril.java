@@ -3,6 +3,7 @@ package ca.qc.bdeb.sim.tp2walasheima;
 import javafx.geometry.*;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.*;
+import javafx.scene.paint.Color;
 
 import java.util.*;
 
@@ -38,5 +39,12 @@ public class Baril extends ElementsJeu{
 
         position = new Point2D(positionX ,positionY);
 
+    }
+
+    public void debogageBaril(GraphicsContext context, Camera camera) {
+        Point2D positionEcran = camera.coordoEcran(position);
+
+        context.setStroke(Color.YELLOW);
+        context.strokeRect(positionEcran.getX(), positionEcran.getY(), WIDTH, HEIGHT);
     }
 }

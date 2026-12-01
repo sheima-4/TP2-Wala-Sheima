@@ -2,6 +2,7 @@ package ca.qc.bdeb.sim.tp2walasheima;
 
 import javafx.geometry.*;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
 
 //étoiles de mer, boite de sardine, trio hippocampes
 public abstract class Projectiles extends ElementsJeu{
@@ -13,4 +14,10 @@ public abstract class Projectiles extends ElementsJeu{
     public abstract void update(double deltaTemps);
     public abstract boolean enCollisionAvec(Antagonistes anta);
 
+    public void debogageProjectiles(GraphicsContext context, Camera camera){
+        Point2D positionEcran = camera.coordoEcran(position);
+
+        context.setStroke(Color.YELLOW);
+        context.strokeRect(positionEcran.getX(), positionEcran.getY(), taille.getX(), taille.getY());
+    }
 }
