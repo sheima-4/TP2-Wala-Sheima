@@ -39,6 +39,8 @@ public class Partie {
 
     private boolean debug =  false;
 
+    public Point2D forceElectrique = new Point2D(0, 0);
+
     //pour 1 a 5 poisson appararait au hasard
     Random r = new Random();
 
@@ -332,7 +334,8 @@ public class Partie {
         Point2D positionSardines = new Point2D(positionXs, positionYs);
         BoiteDeSardines sardines = new BoiteDeSardines(positionSardines);
 
-        sardines.champElectrique(poissonsAntagonistes, positionSardines);
+        Point2D champ = sardines.champElectrique(poissonsAntagonistes, positionSardines);
+        forceElectrique = champ.multiply(BoiteDeSardines.qSardines);
 
         projectiles.add(sardines);
     }

@@ -14,10 +14,9 @@ class BoiteDeSardines extends Projectiles{
     private double rayonX = WIDTH/2;
     private double rayonY = HEIGHT/2;
 
-    public double qSardines = 900;
+    public final static double qSardines = 900;
     public double champE = 0;
-
-    public Point2D forceElectrique = new Point2D(0,0);
+    Point2D champ = new Point2D(0, 0);
 
     public BoiteDeSardines(Point2D position){
         super(position);
@@ -50,36 +49,28 @@ class BoiteDeSardines extends Projectiles{
         velocite = new Point2D(Math.clamp(velocite.getX(), -400, 400),
                 Math.clamp(velocite.getY(), -400, 400));
 
-        acceleration = forceElectrique;
+
+        acceleration =
 
         updatePhysique(deltaTemps);
     }
 
-    public double champSurSardine(Antagonistes anta){
-        //calcule champElectrique généré par un antagoniste
-        double distance = this.position.distance(anta.position);
-        champE += (anta.qAntagoniste*(9*Math.pow(10, -9)))/distance;
-
-        return champE;
-    }
-
-    //vecteur unitaire qui donne la direction
-    public Point2D direction(Antagonistes anta){
-        double module = ((this.position).subtract(anta.position)).magnitude();
-        Point2D direction = ((this.position).subtract(anta.position)).multiply(Math.pow(module, -1));
-
-        return direction.normalize();
-    }
-
     //champElectrique sur sardine par un antagoniste
-    public void champElectrique(ArrayList<Antagonistes> antagoniste, Point2D position){
-        Point2D champ = new Point2D(0, 0);
-
+    public Point2D champElectrique(ArrayList<Antagonistes> antagoniste, Point2D position){
         for(Antagonistes anta : antagoniste) {
-            champ = champ.add(direction(anta).multiply(champSurSardine(anta)));
+            //calcule champElectrique généré par un antagoniste
+            double distance = position.distance(anta.position);
+            champE += (anta.qAntagoniste*(9*Math.pow(10, -9)))/distance;
+
+            //vecteur unitaire qui donne la direction
+            double module = ((this.position).subtract(anta.position)).magnitude();
+            Point2D direction = ((this.position).subtract(anta.position)).multiply(Math.pow(module, -1));
+            direction = direction.normalize();
+
+            champ = champ.add(direction.multiply(champE));
         }
 
-        forceElectrique = champ.multiply(qSardines);
+        return champ;
     }
 
     @Override
