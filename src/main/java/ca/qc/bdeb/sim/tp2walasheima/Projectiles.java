@@ -24,4 +24,8 @@ public abstract class Projectiles extends ElementsJeu{
         context.setStroke(Color.YELLOW);
         context.strokeRect(positionEcran.getX(), positionEcran.getY(), taille.getX(), taille.getY());
     }
+
+    public boolean projectileSortEcran(Camera camera){
+        return getDroite() < camera.getPositionCamera().getX();
+    }
 }

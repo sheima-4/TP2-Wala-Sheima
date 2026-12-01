@@ -165,11 +165,16 @@ public class Partie {
                 creeProjectile(gontrand);
             }
 
-            for (Projectiles p : projectiles){
+            for (int i = 0; i < projectiles.size(); i++){
+                Projectiles p = projectiles.get(i);
                 if ( p instanceof BoiteDeSardines sardine){ //pour vérifier le type du Projectile. https://www.geeksforgeeks.org/java/instanceof-keyword-in-java/
                     sardine.update(deltaTemps, poissonsAntagonistes);
                 } else{
                     p.update(deltaTemps);
+                }
+
+                if(p.projectileSortEcran(camera)) {
+                    projectiles.remove(p);
                 }
             }
 

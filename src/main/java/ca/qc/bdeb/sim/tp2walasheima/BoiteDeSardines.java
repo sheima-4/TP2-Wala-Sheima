@@ -65,6 +65,8 @@ class BoiteDeSardines extends Projectiles{
             //calcule champElectrique généré par un antagoniste
             double distance = position.distance(anta.position);
             if (distance == 0) {
+                //SEULEMENT *9 pcq constante de coulomb en réalité est très grande (pcq les électrons sont très petits)
+                // donc ça beug
                  champE += (anta.qAntagoniste*9)/(1);
             } else {
                 champE += (anta.qAntagoniste*9)/(distance*distance);
@@ -72,14 +74,6 @@ class BoiteDeSardines extends Projectiles{
 
             Point2D direction = this.position.subtract(anta.position).normalize();
             champTotal = champTotal.add(direction.multiply(champE));
-
-            /*//vecteur unitaire qui donne la direction
-            double module = ((this.position).subtract(anta.position)).magnitude();
-            Point2D direction = ((this.position).subtract(anta.position)).multiply(Math.pow(module, -1));
-            direction = direction.normalize();
-
-            champ = champ.add(direction.multiply(champE));
-             */
         }
 
         return champTotal;
