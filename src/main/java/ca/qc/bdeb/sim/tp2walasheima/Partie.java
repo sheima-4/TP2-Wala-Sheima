@@ -43,8 +43,9 @@ public class Partie {
     private boolean debug =  false;
     private boolean debugChampElectrique =  false;
 
-    public Point2D forceElectrique = new Point2D(0, 0);
-
+    //délai entre chaque tir
+    private static final double DELAI = 0.5;
+    private double tempsAuTir = 0;
 
     //pour 1 a 5 poisson appararait au hasard
     Random r = new Random();
@@ -236,10 +237,19 @@ public class Partie {
                 debug = !debug;
             }
 
+            //pour pas spam les projectiles, il faut que le compte à rebours soit à 0. Si c'est true donc on peut lancer un projectile.
             if(Input.toucheAppuyer(KeyCode.SPACE)){
-                lancer = true;
+                if (tempsAuTir <= 0){
+                    lancer = true;
+                    tempsAuTir = DELAI;
+                }
             } else {
                 lancer = false;
+            }
+
+            // compte à rebours
+            if (tempsAuTir > 0){
+                tempsAuTir -= deltaTemps;
             }
 
             if (Input.toucheAppuyer(KeyCode.T)){
